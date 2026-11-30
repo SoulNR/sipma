@@ -1,0 +1,369 @@
+{
+  "numeric_summary": {
+    "Marital status": {
+      "dtype": "int64",
+      "nunique": 6,
+      "min": 1.0,
+      "median": 1.0,
+      "max": 6.0,
+      "mean": 1.1785714285714286,
+      "std": 0.60574694613071,
+      "iqr_outliers": 0
+    },
+    "Application mode": {
+      "dtype": "int64",
+      "nunique": 18,
+      "min": 1.0,
+      "median": 17.0,
+      "max": 57.0,
+      "mean": 18.669077757685354,
+      "std": 17.484682291004756,
+      "iqr_outliers": 0
+    },
+    "Application order": {
+      "dtype": "int64",
+      "nunique": 8,
+      "min": 0.0,
+      "median": 1.0,
+      "max": 9.0,
+      "mean": 1.7278481012658229,
+      "std": 1.313793078362206,
+      "iqr_outliers": 541
+    },
+    "Course": {
+      "dtype": "int64",
+      "nunique": 17,
+      "min": 33.0,
+      "median": 9238.0,
+      "max": 9991.0,
+      "mean": 8856.642631103074,
+      "std": 2063.566416197521,
+      "iqr_outliers": 442
+    },
+    "Daytime/evening attendance": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0,
+      "mean": 0.8908227848101266,
+      "std": 0.3118966814817871,
+      "iqr_outliers": 0
+    },
+    "Previous qualification": {
+      "dtype": "int64",
+      "nunique": 17,
+      "min": 1.0,
+      "median": 1.0,
+      "max": 43.0,
+      "mean": 4.577757685352622,
+      "std": 10.21659234126796,
+      "iqr_outliers": 0
+    },
+    "Previous qualification (grade)": {
+      "dtype": "float64",
+      "nunique": 101,
+      "min": 95.0,
+      "median": 133.1,
+      "max": 190.0,
+      "mean": 132.6133137432188,
+      "std": 13.188331685876213,
+      "iqr_outliers": 179
+    },
+    "Nacionality": {
+      "dtype": "int64",
+      "nunique": 21,
+      "min": 1.0,
+      "median": 1.0,
+      "max": 109.0,
+      "mean": 1.8731916817359855,
+      "std": 6.914514032330145,
+      "iqr_outliers": 0
+    },
+    "Mother's qualification": {
+      "dtype": "int64",
+      "nunique": 29,
+      "min": 1.0,
+      "median": 19.0,
+      "max": 44.0,
+      "mean": 19.561934900542497,
+      "std": 15.603186323037939,
+      "iqr_outliers": 0
+    },
+    "Father's qualification": {
+      "dtype": "int64",
+      "nunique": 34,
+      "min": 1.0,
+      "median": 19.0,
+      "max": 44.0,
+      "mean": 22.275316455696203,
+      "std": 15.343107814088581,
+      "iqr_outliers": 0
+    },
+    "Mother's occupation": {
+      "dtype": "int64",
+      "nunique": 32,
+      "min": 0.0,
+      "median": 5.0,
+      "max": 194.0,
+      "mean": 10.960895117540687,
+      "std": 26.418252905143117,
+      "iqr_outliers": 182
+    },
+    "Father's occupation": {
+      "dtype": "int64",
+      "nunique": 46,
+      "min": 0.0,
+      "median": 7.0,
+      "max": 195.0,
+      "mean": 11.032323688969258,
+      "std": 25.26304024234492,
+      "iqr_outliers": 177
+    },
+    "Admission grade": {
+      "dtype": "float64",
+      "nunique": 620,
+      "min": 95.0,
+      "median": 126.1,
+      "max": 190.0,
+      "mean": 126.97811934900544,
+      "std": 14.482000818849468,
+      "iqr_outliers": 86
+    },
+    "Displaced": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0,
+      "mean": 0.548372513562387,
+      "std": 0.49771085343169424,
+      "iqr_outliers": 0
+    },
+    "Educational special needs": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "mean": 0.011528028933092224,
+      "std": 0.10676005722115345,
+      "iqr_outliers": 0
+    },
+    "Debtor": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "mean": 0.11369801084990959,
+      "std": 0.3174800096578208,
+      "iqr_outliers": 0
+    },
+    "Tuition fees up to date": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0,
+      "mean": 0.8806509945750453,
+      "std": 0.3242353829723811,
+      "iqr_outliers": 0
+    },
+    "Gender": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "mean": 0.35171790235081374,
+      "std": 0.47756043706245527,
+      "iqr_outliers": 0
+    },
+    "Scholarship holder": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "mean": 0.24841772151898733,
+      "std": 0.43214415391219485,
+      "iqr_outliers": 0
+    },
+    "Age at enrollment": {
+      "dtype": "int64",
+      "nunique": 46,
+      "min": 17.0,
+      "median": 20.0,
+      "max": 70.0,
+      "mean": 23.265144665461122,
+      "std": 7.587815615029815,
+      "iqr_outliers": 441
+    },
+    "International": {
+      "dtype": "int64",
+      "nunique": 2,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "mean": 0.024864376130198915,
+      "std": 0.15572931888680808,
+      "iqr_outliers": 0
+    },
+    "Curricular units 1st sem (credited)": {
+      "dtype": "int64",
+      "nunique": 21,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 20.0,
+      "mean": 0.7099909584086799,
+      "std": 2.3605066191181976,
+      "iqr_outliers": 0
+    },
+    "Curricular units 1st sem (enrolled)": {
+      "dtype": "int64",
+      "nunique": 23,
+      "min": 0.0,
+      "median": 6.0,
+      "max": 26.0,
+      "mean": 6.2705696202531644,
+      "std": 2.480178175307158,
+      "iqr_outliers": 424
+    },
+    "Curricular units 1st sem (evaluations)": {
+      "dtype": "int64",
+      "nunique": 35,
+      "min": 0.0,
+      "median": 8.0,
+      "max": 45.0,
+      "mean": 8.299050632911392,
+      "std": 4.179105569144036,
+      "iqr_outliers": 158
+    },
+    "Curricular units 1st sem (approved)": {
+      "dtype": "int64",
+      "nunique": 23,
+      "min": 0.0,
+      "median": 5.0,
+      "max": 26.0,
+      "mean": 4.706600361663653,
+      "std": 3.094237979693975,
+      "iqr_outliers": 180
+    },
+    "Curricular units 1st sem (grade)": {
+      "dtype": "float64",
+      "nunique": 805,
+      "min": 0.0,
+      "median": 12.285714285714286,
+      "max": 18.875,
+      "mean": 10.640821575154185,
+      "std": 4.843663380663813,
+      "iqr_outliers": 726
+    },
+    "Curricular units 1st sem (without evaluations)": {
+      "dtype": "int64",
+      "nunique": 11,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 12.0,
+      "mean": 0.13765822784810128,
+      "std": 0.6908801837297979,
+      "iqr_outliers": 0
+    },
+    "Curricular units 2nd sem (credited)": {
+      "dtype": "int64",
+      "nunique": 19,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 19.0,
+      "mean": 0.5418173598553345,
+      "std": 1.9185461437101994,
+      "iqr_outliers": 0
+    },
+    "Curricular units 2nd sem (enrolled)": {
+      "dtype": "int64",
+      "nunique": 22,
+      "min": 0.0,
+      "median": 6.0,
+      "max": 23.0,
+      "mean": 6.232142857142857,
+      "std": 2.1959507514632417,
+      "iqr_outliers": 369
+    },
+    "Curricular units 2nd sem (evaluations)": {
+      "dtype": "int64",
+      "nunique": 30,
+      "min": 0.0,
+      "median": 8.0,
+      "max": 33.0,
+      "mean": 8.063291139240507,
+      "std": 3.94795094143741,
+      "iqr_outliers": 109
+    },
+    "Curricular units 2nd sem (approved)": {
+      "dtype": "int64",
+      "nunique": 20,
+      "min": 0.0,
+      "median": 5.0,
+      "max": 20.0,
+      "mean": 4.435804701627487,
+      "std": 3.014763902385539,
+      "iqr_outliers": 44
+    },
+    "Curricular units 2nd sem (grade)": {
+      "dtype": "float64",
+      "nunique": 786,
+      "min": 0.0,
+      "median": 12.2,
+      "max": 18.571428571428573,
+      "mean": 10.230205722716985,
+      "std": 5.210807954644239,
+      "iqr_outliers": 877
+    },
+    "Curricular units 2nd sem (without evaluations)": {
+      "dtype": "int64",
+      "nunique": 10,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 12.0,
+      "mean": 0.15031645569620253,
+      "std": 0.7537740685130098,
+      "iqr_outliers": 0
+    },
+    "Unemployment rate": {
+      "dtype": "float64",
+      "nunique": 10,
+      "min": 7.6,
+      "median": 11.1,
+      "max": 16.2,
+      "mean": 11.56613924050633,
+      "std": 2.6638504843026354,
+      "iqr_outliers": 0
+    },
+    "Inflation rate": {
+      "dtype": "float64",
+      "nunique": 9,
+      "min": -0.8,
+      "median": 1.4,
+      "max": 3.7,
+      "mean": 1.228028933092224,
+      "std": 1.3827106915401126,
+      "iqr_outliers": 0
+    },
+    "GDP": {
+      "dtype": "float64",
+      "nunique": 10,
+      "min": -4.06,
+      "median": 0.32,
+      "max": 3.51,
+      "mean": 0.001968806509945778,
+      "std": 2.2699354412537676,
+      "iqr_outliers": 0
+    }
+  },
+  "target_counts": {
+    "Graduate": 2209,
+    "Dropout": 1421,
+    "Enrolled": 794
+  }
+}

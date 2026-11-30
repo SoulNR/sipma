@@ -1,0 +1,19 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database & Local Secrets
+sipma.db
+*.sqlite
+*.sqlite3
+.env
+
+# Node / Frontend dependencies (dist tetap disertakan agar siap jalan di aaPanel)
+frontend/node_modules/
+
+# Temporary & QA files
+qa_screenshots/
+.ipynb_checkpoints/
+*.log

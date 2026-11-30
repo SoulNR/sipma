@@ -1,0 +1,1547 @@
+{
+  "metadata": {
+    "python_version": "3.14.4",
+    "sklearn_version": "1.9.1",
+    "train_rows": 3539,
+    "test_rows": 885,
+    "model_size_mb": 0.007,
+    "selected_model": "Logistic Regression",
+    "selected_class_weight": "none",
+    "selected_composite_score": 0.6896,
+    "scenario_deployed": "early_no_sem2"
+  },
+  "eda": {
+    "n_rows": 4424,
+    "n_cols": 37,
+    "n_features_total": 36,
+    "n_features_early": 30,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "target_counts": {
+      "Graduate": 2209,
+      "Dropout": 1421,
+      "Enrolled": 794
+    },
+    "sem1_zero_grade_count": 718,
+    "sem2_zero_grade_count": 870,
+    "top_neg_corr_dropout": [
+      {
+        "feature": "Curricular units 2nd sem (grade)",
+        "label_id": "Rata-rata nilai Sem 2 (skala 0–20)",
+        "corr": -0.5718
+      },
+      {
+        "feature": "Curricular units 2nd sem (approved)",
+        "label_id": "Jumlah mata kuliah lulus Sem 2",
+        "corr": -0.5695
+      },
+      {
+        "feature": "Curricular units 1st sem (grade)",
+        "label_id": "Rata-rata nilai Sem 1 (skala 0–20)",
+        "corr": -0.4807
+      },
+      {
+        "feature": "Curricular units 1st sem (approved)",
+        "label_id": "Jumlah mata kuliah lulus Sem 1",
+        "corr": -0.4791
+      },
+      {
+        "feature": "Tuition fees up to date",
+        "label_id": "Pembayaran UKT / biaya kuliah lancar",
+        "corr": -0.4291
+      },
+      {
+        "feature": "Scholarship holder",
+        "label_id": "Penerima beasiswa",
+        "corr": -0.2454
+      },
+      {
+        "feature": "Curricular units 2nd sem (evaluations)",
+        "label_id": "Jumlah ujian/evaluasi diikuti Sem 2",
+        "corr": -0.155
+      },
+      {
+        "feature": "Curricular units 2nd sem (enrolled)",
+        "label_id": "Jumlah mata kuliah diambil Sem 2",
+        "corr": -0.1415
+      }
+    ],
+    "top_pos_corr_dropout": [
+      {
+        "feature": "Age at enrollment",
+        "label_id": "Usia saat mendaftar (tahun)",
+        "corr": 0.2542
+      },
+      {
+        "feature": "Debtor",
+        "label_id": "Memiliki tunggakan biaya kuliah",
+        "corr": 0.2294
+      },
+      {
+        "feature": "Gender",
+        "label_id": "Jenis kelamin (1 = laki-laki, 0 = perempuan)",
+        "corr": 0.204
+      },
+      {
+        "feature": "Application mode",
+        "label_id": "Jalur pendaftaran",
+        "corr": 0.1985
+      },
+      {
+        "feature": "Marital status",
+        "label_id": "Status pernikahan",
+        "corr": 0.0937
+      },
+      {
+        "feature": "Curricular units 2nd sem (without evaluations)",
+        "label_id": "Mata kuliah tanpa ujian/nilai Sem 2",
+        "corr": 0.0799
+      },
+      {
+        "feature": "Mother's qualification",
+        "label_id": "Pendidikan ibu (kode UCI)",
+        "corr": 0.065
+      },
+      {
+        "feature": "Curricular units 1st sem (without evaluations)",
+        "label_id": "Mata kuliah tanpa ujian/nilai Sem 1",
+        "corr": 0.0542
+      }
+    ],
+    "feature_quality_table": [
+      {
+        "feature": "Marital status",
+        "label_id": "Status pernikahan",
+        "dtype": "int64",
+        "min": 1.0,
+        "median": 1.0,
+        "max": 6.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Application mode",
+        "label_id": "Jalur pendaftaran",
+        "dtype": "int64",
+        "min": 1.0,
+        "median": 17.0,
+        "max": 57.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Course",
+        "label_id": "Program studi",
+        "dtype": "int64",
+        "min": 33.0,
+        "median": 9238.0,
+        "max": 9991.0,
+        "iqr_outliers": 442
+      },
+      {
+        "feature": "Previous qualification",
+        "label_id": "Pendidikan terakhir sebelum masuk",
+        "dtype": "int64",
+        "min": 1.0,
+        "median": 1.0,
+        "max": 43.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Nacionality",
+        "label_id": "Kewarganegaraan (kode UCI)",
+        "dtype": "int64",
+        "min": 1.0,
+        "median": 1.0,
+        "max": 109.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Mother's qualification",
+        "label_id": "Pendidikan ibu (kode UCI)",
+        "dtype": "int64",
+        "min": 1.0,
+        "median": 19.0,
+        "max": 44.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Father's qualification",
+        "label_id": "Pendidikan ayah (kode UCI)",
+        "dtype": "int64",
+        "min": 1.0,
+        "median": 19.0,
+        "max": 44.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Mother's occupation",
+        "label_id": "Pekerjaan ibu (kode UCI)",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 5.0,
+        "max": 194.0,
+        "iqr_outliers": 182
+      },
+      {
+        "feature": "Father's occupation",
+        "label_id": "Pekerjaan ayah (kode UCI)",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 7.0,
+        "max": 195.0,
+        "iqr_outliers": 177
+      },
+      {
+        "feature": "Daytime/evening attendance",
+        "label_id": "Waktu kuliah (1 = pagi/siang, 0 = malam)",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 1.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Displaced",
+        "label_id": "Mahasiswa perantau / luar daerah",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 1.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Educational special needs",
+        "label_id": "Kebutuhan pendidikan khusus",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Debtor",
+        "label_id": "Memiliki tunggakan biaya kuliah",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Tuition fees up to date",
+        "label_id": "Pembayaran UKT / biaya kuliah lancar",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 1.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Gender",
+        "label_id": "Jenis kelamin (1 = laki-laki, 0 = perempuan)",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Scholarship holder",
+        "label_id": "Penerima beasiswa",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "International",
+        "label_id": "Mahasiswa internasional",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Application order",
+        "label_id": "Urutan pilihan prodi (0 = utama)",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 1.0,
+        "max": 9.0,
+        "iqr_outliers": 541
+      },
+      {
+        "feature": "Previous qualification (grade)",
+        "label_id": "Nilai pendidikan sebelumnya (skala 0–200)",
+        "dtype": "float64",
+        "min": 95.0,
+        "median": 133.1,
+        "max": 190.0,
+        "iqr_outliers": 179
+      },
+      {
+        "feature": "Admission grade",
+        "label_id": "Nilai ujian masuk (skala 0–200)",
+        "dtype": "float64",
+        "min": 95.0,
+        "median": 126.1,
+        "max": 190.0,
+        "iqr_outliers": 86
+      },
+      {
+        "feature": "Age at enrollment",
+        "label_id": "Usia saat mendaftar (tahun)",
+        "dtype": "int64",
+        "min": 17.0,
+        "median": 20.0,
+        "max": 70.0,
+        "iqr_outliers": 441
+      },
+      {
+        "feature": "Curricular units 1st sem (credited)",
+        "label_id": "Mata kuliah diakui (konversi) Sem 1",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 0.0,
+        "max": 20.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Curricular units 1st sem (enrolled)",
+        "label_id": "Jumlah mata kuliah diambil Sem 1",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 6.0,
+        "max": 26.0,
+        "iqr_outliers": 424
+      },
+      {
+        "feature": "Curricular units 1st sem (evaluations)",
+        "label_id": "Jumlah ujian/evaluasi diikuti Sem 1",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 8.0,
+        "max": 45.0,
+        "iqr_outliers": 158
+      },
+      {
+        "feature": "Curricular units 1st sem (approved)",
+        "label_id": "Jumlah mata kuliah lulus Sem 1",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 5.0,
+        "max": 26.0,
+        "iqr_outliers": 180
+      },
+      {
+        "feature": "Curricular units 1st sem (grade)",
+        "label_id": "Rata-rata nilai Sem 1 (skala 0–20)",
+        "dtype": "float64",
+        "min": 0.0,
+        "median": 12.285714285714286,
+        "max": 18.875,
+        "iqr_outliers": 726
+      },
+      {
+        "feature": "Curricular units 1st sem (without evaluations)",
+        "label_id": "Mata kuliah tanpa ujian/nilai Sem 1",
+        "dtype": "int64",
+        "min": 0.0,
+        "median": 0.0,
+        "max": 12.0,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Unemployment rate",
+        "label_id": "Tingkat pengangguran daerah (%)",
+        "dtype": "float64",
+        "min": 7.6,
+        "median": 11.1,
+        "max": 16.2,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "Inflation rate",
+        "label_id": "Tingkat inflasi (%)",
+        "dtype": "float64",
+        "min": -0.8,
+        "median": 1.4,
+        "max": 3.7,
+        "iqr_outliers": 0
+      },
+      {
+        "feature": "GDP",
+        "label_id": "Pertumbuhan PDB regional",
+        "dtype": "float64",
+        "min": -4.06,
+        "median": 0.32,
+        "max": 3.51,
+        "iqr_outliers": 0
+      }
+    ]
+  },
+  "experiments": {
+    "early_no_sem2_unweighted": [
+      {
+        "scenario": "early_no_sem2",
+        "class_weight": "none",
+        "model_name": "Logistic Regression",
+        "n_features": 30,
+        "n_iter": 14,
+        "tuning_seconds": 174.46,
+        "search_space": {
+          "C": "[0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0]",
+          "solver": "['lbfgs', 'saga']"
+        },
+        "best_params": {
+          "solver": "lbfgs",
+          "C": 10.0
+        },
+        "cv_macro_f1_mean": 0.6679920311185348,
+        "cv_macro_f1_std": 0.010821762377489294,
+        "cv_accuracy_mean": 0.7516186001166703,
+        "cv_accuracy_std": 0.012681557045383273,
+        "test_metrics": {
+          "accuracy": 0.7435028248587571,
+          "macro_f1": 0.6631334459205749,
+          "weighted_f1": 0.7314151126504259,
+          "roc_auc_ovr_macro": 0.8552971697460952,
+          "roc_auc_ovr_weighted": 0.8742814476178723,
+          "per_class_roc_auc": {
+            "Dropout": 0.9004241756696586,
+            "Enrolled": 0.7707347921756155,
+            "Graduate": 0.8947325413930115
+          },
+          "dropout_recall": 0.7359154929577465,
+          "dropout_precision": 0.7798507462686567,
+          "enrolled_recall": 0.33962264150943394,
+          "enrolled_precision": 0.4778761061946903,
+          "graduate_recall": 0.8936651583710408,
+          "graduate_precision": 0.7837301587301587,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.7798507462686567,
+              "recall": 0.7359154929577465,
+              "f1-score": 0.7572463768115942,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.4778761061946903,
+              "recall": 0.33962264150943394,
+              "f1-score": 0.39705882352941174,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.7837301587301587,
+              "recall": 0.8936651583710408,
+              "f1-score": 0.8350951374207188,
+              "support": 442.0
+            },
+            "accuracy": 0.7435028248587571,
+            "macro avg": {
+              "precision": 0.6804856703978351,
+              "recall": 0.6564010976127403,
+              "f1-score": 0.6631334459205749,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7275351898124118,
+              "recall": 0.7435028248587571,
+              "f1-score": 0.7314151126504259,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              209,
+              33,
+              42
+            ],
+            [
+              38,
+              54,
+              67
+            ],
+            [
+              21,
+              26,
+              395
+            ]
+          ]
+        }
+      },
+      {
+        "scenario": "early_no_sem2",
+        "class_weight": "none",
+        "model_name": "Random Forest",
+        "n_features": 30,
+        "n_iter": 16,
+        "tuning_seconds": 185.4,
+        "search_space": {
+          "n_estimators": "[150, 250, 350, 450]",
+          "max_depth": "[8, 12, 16, 22, None]",
+          "min_samples_split": "[2, 5, 10, 15]",
+          "min_samples_leaf": "[1, 2, 4, 8]",
+          "max_features": "['sqrt', 'log2', 0.4]"
+        },
+        "best_params": {
+          "n_estimators": 350,
+          "min_samples_split": 15,
+          "min_samples_leaf": 2,
+          "max_features": 0.4,
+          "max_depth": 16
+        },
+        "cv_macro_f1_mean": 0.6453542244884007,
+        "cv_macro_f1_std": 0.006646273362525045,
+        "cv_accuracy_mean": 0.7400362796570215,
+        "cv_accuracy_std": 0.010911492236267943,
+        "test_metrics": {
+          "accuracy": 0.727683615819209,
+          "macro_f1": 0.6285845221329093,
+          "weighted_f1": 0.7072822388896746,
+          "roc_auc_ovr_macro": 0.8643780879302839,
+          "roc_auc_ovr_weighted": 0.8836018089851284,
+          "per_class_roc_auc": {
+            "Dropout": 0.8908977994422441,
+            "Enrolled": 0.7894554464022733,
+            "Graduate": 0.9127810179463345
+          },
+          "dropout_recall": 0.7112676056338029,
+          "dropout_precision": 0.7318840579710145,
+          "enrolled_recall": 0.2578616352201258,
+          "enrolled_precision": 0.4606741573033708,
+          "graduate_recall": 0.9072398190045249,
+          "graduate_precision": 0.7711538461538462,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.7318840579710145,
+              "recall": 0.7112676056338029,
+              "f1-score": 0.7214285714285714,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.4606741573033708,
+              "recall": 0.2578616352201258,
+              "f1-score": 0.33064516129032256,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.7711538461538462,
+              "recall": 0.9072398190045249,
+              "f1-score": 0.8336798336798337,
+              "support": 442.0
+            },
+            "accuracy": 0.727683615819209,
+            "macro avg": {
+              "precision": 0.6545706871427438,
+              "recall": 0.6254563532861512,
+              "f1-score": 0.6285845221329093,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7027709191807956,
+              "recall": 0.727683615819209,
+              "f1-score": 0.7072822388896746,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              202,
+              30,
+              52
+            ],
+            [
+              51,
+              41,
+              67
+            ],
+            [
+              23,
+              18,
+              401
+            ]
+          ]
+        }
+      },
+      {
+        "scenario": "early_no_sem2",
+        "class_weight": "none",
+        "model_name": "HistGradientBoosting",
+        "n_features": 30,
+        "n_iter": 16,
+        "tuning_seconds": 315.49,
+        "search_space": {
+          "learning_rate": "[0.03, 0.05, 0.08, 0.12, 0.18]",
+          "max_iter": "[120, 200, 300, 400]",
+          "max_leaf_nodes": "[15, 31, 45, 63]",
+          "min_samples_leaf": "[10, 20, 35, 50]",
+          "l2_regularization": "[0.0, 0.1, 1.0, 5.0]",
+          "max_depth": "[4, 6, 8, None]"
+        },
+        "best_params": {
+          "min_samples_leaf": 50,
+          "max_leaf_nodes": 15,
+          "max_iter": 300,
+          "max_depth": 6,
+          "learning_rate": 0.08,
+          "l2_regularization": 1.0
+        },
+        "cv_macro_f1_mean": 0.684291023138978,
+        "cv_macro_f1_std": 0.02856542761361427,
+        "cv_accuracy_mean": 0.7552877200552984,
+        "cv_accuracy_std": 0.025947117959724993,
+        "test_metrics": {
+          "accuracy": 0.7209039548022599,
+          "macro_f1": 0.652346494694471,
+          "weighted_f1": 0.7163126130154924,
+          "roc_auc_ovr_macro": 0.8499794553802592,
+          "roc_auc_ovr_weighted": 0.8693995937881299,
+          "per_class_roc_auc": {
+            "Dropout": 0.8853436760329029,
+            "Enrolled": 0.7695046520089401,
+            "Graduate": 0.8950900380989347
+          },
+          "dropout_recall": 0.6936619718309859,
+          "dropout_precision": 0.7433962264150943,
+          "enrolled_recall": 0.39622641509433965,
+          "enrolled_precision": 0.4375,
+          "graduate_recall": 0.8552036199095022,
+          "graduate_precision": 0.7941176470588235,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.7433962264150943,
+              "recall": 0.6936619718309859,
+              "f1-score": 0.7176684881602914,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.4375,
+              "recall": 0.39622641509433965,
+              "f1-score": 0.4158415841584158,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.7941176470588235,
+              "recall": 0.8552036199095022,
+              "f1-score": 0.8235294117647058,
+              "support": 442.0
+            },
+            "accuracy": 0.7209039548022599,
+            "macro avg": {
+              "precision": 0.6583379578246392,
+              "recall": 0.6483640022782758,
+              "f1-score": 0.652346494694471,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7137706534484597,
+              "recall": 0.7209039548022599,
+              "f1-score": 0.7163126130154924,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              197,
+              43,
+              44
+            ],
+            [
+              42,
+              63,
+              54
+            ],
+            [
+              26,
+              38,
+              378
+            ]
+          ]
+        }
+      }
+    ],
+    "early_no_sem2_balanced": [
+      {
+        "scenario": "early_no_sem2",
+        "class_weight": "balanced",
+        "model_name": "Logistic Regression",
+        "n_features": 30,
+        "n_iter": 14,
+        "tuning_seconds": 146.52,
+        "search_space": {
+          "C": "[0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0]",
+          "solver": "['lbfgs', 'saga']"
+        },
+        "best_params": {
+          "solver": "lbfgs",
+          "C": 0.1
+        },
+        "cv_macro_f1_mean": 0.6828628882300094,
+        "cv_macro_f1_std": 0.01888961437027022,
+        "cv_accuracy_mean": 0.724490366712216,
+        "cv_accuracy_std": 0.017890948684622817,
+        "test_metrics": {
+          "accuracy": 0.7096045197740113,
+          "macro_f1": 0.6704146552819953,
+          "weighted_f1": 0.7222717892737719,
+          "roc_auc_ovr_macro": 0.8623224929999914,
+          "roc_auc_ovr_weighted": 0.8818201718419042,
+          "per_class_roc_auc": {
+            "Dropout": 0.905286963042816,
+            "Enrolled": 0.7773619557496059,
+            "Graduate": 0.9043185602075523
+          },
+          "dropout_recall": 0.6654929577464789,
+          "dropout_precision": 0.8146551724137931,
+          "enrolled_recall": 0.5911949685534591,
+          "enrolled_precision": 0.3949579831932773,
+          "graduate_recall": 0.7805429864253394,
+          "graduate_precision": 0.8313253012048193,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.8146551724137931,
+              "recall": 0.6654929577464789,
+              "f1-score": 0.7325581395348837,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.3949579831932773,
+              "recall": 0.5911949685534591,
+              "f1-score": 0.473551637279597,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.8313253012048193,
+              "recall": 0.7805429864253394,
+              "f1-score": 0.8051341890315052,
+              "support": 442.0
+            },
+            "accuracy": 0.7096045197740113,
+            "macro avg": {
+              "precision": 0.6803128189372966,
+              "recall": 0.6790769709084258,
+              "f1-score": 0.6704146552819953,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7475775948313881,
+              "recall": 0.7096045197740113,
+              "f1-score": 0.7222717892737719,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              189,
+              66,
+              29
+            ],
+            [
+              24,
+              94,
+              41
+            ],
+            [
+              19,
+              78,
+              345
+            ]
+          ]
+        }
+      },
+      {
+        "scenario": "early_no_sem2",
+        "class_weight": "balanced",
+        "model_name": "Random Forest",
+        "n_features": 30,
+        "n_iter": 16,
+        "tuning_seconds": 153.83,
+        "search_space": {
+          "n_estimators": "[150, 250, 350, 450]",
+          "max_depth": "[8, 12, 16, 22, None]",
+          "min_samples_split": "[2, 5, 10, 15]",
+          "min_samples_leaf": "[1, 2, 4, 8]",
+          "max_features": "['sqrt', 'log2', 0.4]"
+        },
+        "best_params": {
+          "n_estimators": 350,
+          "min_samples_split": 5,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "max_depth": 22
+        },
+        "cv_macro_f1_mean": 0.694927806866555,
+        "cv_macro_f1_std": 0.02369399026756863,
+        "cv_accuracy_mean": 0.7451186280855688,
+        "cv_accuracy_std": 0.020556751019397006,
+        "test_metrics": {
+          "accuracy": 0.7175141242937854,
+          "macro_f1": 0.666308720167505,
+          "weighted_f1": 0.7218567716282782,
+          "roc_auc_ovr_macro": 0.861540960965628,
+          "roc_auc_ovr_weighted": 0.8804943858407124,
+          "per_class_roc_auc": {
+            "Dropout": 0.8914133720793982,
+            "Enrolled": 0.7855917667238422,
+            "Graduate": 0.9076177440936437
+          },
+          "dropout_recall": 0.6795774647887324,
+          "dropout_precision": 0.75390625,
+          "enrolled_recall": 0.5094339622641509,
+          "enrolled_precision": 0.42857142857142855,
+          "graduate_recall": 0.8167420814479638,
+          "graduate_precision": 0.8204545454545454,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.75390625,
+              "recall": 0.6795774647887324,
+              "f1-score": 0.7148148148148148,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.42857142857142855,
+              "recall": 0.5094339622641509,
+              "f1-score": 0.46551724137931033,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.8204545454545454,
+              "recall": 0.8167420814479638,
+              "f1-score": 0.81859410430839,
+              "support": 442.0
+            },
+            "accuracy": 0.7175141242937854,
+            "macro avg": {
+              "precision": 0.6676440746753247,
+              "recall": 0.6685845028336157,
+              "f1-score": 0.666308720167505,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7286928149534081,
+              "recall": 0.7175141242937854,
+              "f1-score": 0.7218567716282782,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              193,
+              51,
+              40
+            ],
+            [
+              39,
+              81,
+              39
+            ],
+            [
+              24,
+              57,
+              361
+            ]
+          ]
+        }
+      },
+      {
+        "scenario": "early_no_sem2",
+        "class_weight": "balanced",
+        "model_name": "HistGradientBoosting",
+        "n_features": 30,
+        "n_iter": 16,
+        "tuning_seconds": 321.7,
+        "search_space": {
+          "learning_rate": "[0.03, 0.05, 0.08, 0.12, 0.18]",
+          "max_iter": "[120, 200, 300, 400]",
+          "max_leaf_nodes": "[15, 31, 45, 63]",
+          "min_samples_leaf": "[10, 20, 35, 50]",
+          "l2_regularization": "[0.0, 0.1, 1.0, 5.0]",
+          "max_depth": "[4, 6, 8, None]"
+        },
+        "best_params": {
+          "min_samples_leaf": 35,
+          "max_leaf_nodes": 15,
+          "max_iter": 120,
+          "max_depth": 8,
+          "learning_rate": 0.03,
+          "l2_regularization": 0.0
+        },
+        "cv_macro_f1_mean": 0.7023175218936266,
+        "cv_macro_f1_std": 0.02259948078190615,
+        "cv_accuracy_mean": 0.7403167677542573,
+        "cv_accuracy_std": 0.01938909326884048,
+        "test_metrics": {
+          "accuracy": 0.7107344632768362,
+          "macro_f1": 0.6713312396274126,
+          "weighted_f1": 0.7239218645072796,
+          "roc_auc_ovr_macro": 0.8620776839712777,
+          "roc_auc_ovr_weighted": 0.8814856914821307,
+          "per_class_roc_auc": {
+            "Dropout": 0.891296196480045,
+            "Enrolled": 0.7850719891886273,
+            "Graduate": 0.909864866245161
+          },
+          "dropout_recall": 0.6549295774647887,
+          "dropout_precision": 0.808695652173913,
+          "enrolled_recall": 0.6037735849056604,
+          "enrolled_precision": 0.3950617283950617,
+          "graduate_recall": 0.7850678733031674,
+          "graduate_precision": 0.8422330097087378,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.808695652173913,
+              "recall": 0.6549295774647887,
+              "f1-score": 0.7237354085603113,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.3950617283950617,
+              "recall": 0.6037735849056604,
+              "f1-score": 0.47761194029850745,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.8422330097087378,
+              "recall": 0.7850678733031674,
+              "f1-score": 0.8126463700234192,
+              "support": 442.0
+            },
+            "accuracy": 0.7107344632768362,
+            "macro avg": {
+              "precision": 0.6819967967592375,
+              "recall": 0.6812570118912055,
+              "f1-score": 0.6713312396274126,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7511314918909245,
+              "recall": 0.7107344632768362,
+              "f1-score": 0.7239218645072796,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              186,
+              69,
+              29
+            ],
+            [
+              27,
+              96,
+              36
+            ],
+            [
+              17,
+              78,
+              347
+            ]
+          ]
+        }
+      }
+    ],
+    "full_with_sem2_balanced": [
+      {
+        "scenario": "full_with_sem2",
+        "class_weight": "balanced",
+        "model_name": "Logistic Regression",
+        "n_features": 36,
+        "n_iter": 14,
+        "tuning_seconds": 207.16,
+        "search_space": {
+          "C": "[0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0]",
+          "solver": "['lbfgs', 'saga']"
+        },
+        "best_params": {
+          "solver": "saga",
+          "C": 0.1
+        },
+        "cv_macro_f1_mean": 0.7165920433287015,
+        "cv_macro_f1_std": 0.018696907806471635,
+        "cv_accuracy_mean": 0.7572691167421827,
+        "cv_accuracy_std": 0.016154305102060108,
+        "test_metrics": {
+          "accuracy": 0.7322033898305085,
+          "macro_f1": 0.6947246411098457,
+          "weighted_f1": 0.7457134391696668,
+          "roc_auc_ovr_macro": 0.885081051929245,
+          "roc_auc_ovr_weighted": 0.9023316131319387,
+          "per_class_roc_auc": {
+            "Dropout": 0.9141161444540788,
+            "Enrolled": 0.8149245456278046,
+            "Graduate": 0.9262024657058516
+          },
+          "dropout_recall": 0.6830985915492958,
+          "dropout_precision": 0.8290598290598291,
+          "enrolled_recall": 0.6415094339622641,
+          "enrolled_precision": 0.4163265306122449,
+          "graduate_recall": 0.7963800904977375,
+          "graduate_precision": 0.8669950738916257,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.8290598290598291,
+              "recall": 0.6830985915492958,
+              "f1-score": 0.749034749034749,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.4163265306122449,
+              "recall": 0.6415094339622641,
+              "f1-score": 0.504950495049505,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.8669950738916257,
+              "recall": 0.7963800904977375,
+              "f1-score": 0.8301886792452831,
+              "support": 442.0
+            },
+            "accuracy": 0.7322033898305085,
+            "macro avg": {
+              "precision": 0.7041271445212333,
+              "recall": 0.7069960386697658,
+              "f1-score": 0.6947246411098457,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7738539350061435,
+              "recall": 0.7322033898305085,
+              "f1-score": 0.7457134391696668,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              194,
+              67,
+              23
+            ],
+            [
+              26,
+              102,
+              31
+            ],
+            [
+              14,
+              76,
+              352
+            ]
+          ]
+        }
+      },
+      {
+        "scenario": "full_with_sem2",
+        "class_weight": "balanced",
+        "model_name": "Random Forest",
+        "n_features": 36,
+        "n_iter": 16,
+        "tuning_seconds": 171.57,
+        "search_space": {
+          "n_estimators": "[150, 250, 350, 450]",
+          "max_depth": "[8, 12, 16, 22, None]",
+          "min_samples_split": "[2, 5, 10, 15]",
+          "min_samples_leaf": "[1, 2, 4, 8]",
+          "max_features": "['sqrt', 'log2', 0.4]"
+        },
+        "best_params": {
+          "n_estimators": 150,
+          "min_samples_split": 5,
+          "min_samples_leaf": 1,
+          "max_features": "log2",
+          "max_depth": null
+        },
+        "cv_macro_f1_mean": 0.7223772222785929,
+        "cv_macro_f1_std": 0.023309720285949898,
+        "cv_accuracy_mean": 0.7691379186344783,
+        "cv_accuracy_std": 0.017557381612113142,
+        "test_metrics": {
+          "accuracy": 0.7593220338983051,
+          "macro_f1": 0.7106707842926688,
+          "weighted_f1": 0.7619847040448675,
+          "roc_auc_ovr_macro": 0.8819473374659718,
+          "roc_auc_ovr_weighted": 0.8998740722042413,
+          "per_class_roc_auc": {
+            "Dropout": 0.9083628225258372,
+            "Enrolled": 0.8111388325796559,
+            "Graduate": 0.926340357292422
+          },
+          "dropout_recall": 0.7183098591549296,
+          "dropout_precision": 0.8095238095238095,
+          "enrolled_recall": 0.559748427672956,
+          "enrolled_precision": 0.489010989010989,
+          "graduate_recall": 0.8574660633484162,
+          "graduate_precision": 0.8403547671840355,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.8095238095238095,
+              "recall": 0.7183098591549296,
+              "f1-score": 0.7611940298507462,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.489010989010989,
+              "recall": 0.559748427672956,
+              "f1-score": 0.5219941348973607,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.8403547671840355,
+              "recall": 0.8574660633484162,
+              "f1-score": 0.8488241881298992,
+              "support": 442.0
+            },
+            "accuracy": 0.7593220338983051,
+            "macro avg": {
+              "precision": 0.7129631885729447,
+              "recall": 0.7118414500587673,
+              "f1-score": 0.7106707842926688,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.767338210455201,
+              "recall": 0.7593220338983051,
+              "f1-score": 0.7619847040448675,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              204,
+              47,
+              33
+            ],
+            [
+              31,
+              89,
+              39
+            ],
+            [
+              17,
+              46,
+              379
+            ]
+          ]
+        }
+      },
+      {
+        "scenario": "full_with_sem2",
+        "class_weight": "balanced",
+        "model_name": "HistGradientBoosting",
+        "n_features": 36,
+        "n_iter": 16,
+        "tuning_seconds": 343.04,
+        "search_space": {
+          "learning_rate": "[0.03, 0.05, 0.08, 0.12, 0.18]",
+          "max_iter": "[120, 200, 300, 400]",
+          "max_leaf_nodes": "[15, 31, 45, 63]",
+          "min_samples_leaf": "[10, 20, 35, 50]",
+          "l2_regularization": "[0.0, 0.1, 1.0, 5.0]",
+          "max_depth": "[4, 6, 8, None]"
+        },
+        "best_params": {
+          "min_samples_leaf": 10,
+          "max_leaf_nodes": 31,
+          "max_iter": 200,
+          "max_depth": 4,
+          "learning_rate": 0.08,
+          "l2_regularization": 1.0
+        },
+        "cv_macro_f1_mean": 0.7297955748609586,
+        "cv_macro_f1_std": 0.016030506106154162,
+        "cv_accuracy_mean": 0.7753534070114032,
+        "cv_accuracy_std": 0.015785293403627085,
+        "test_metrics": {
+          "accuracy": 0.7254237288135593,
+          "macro_f1": 0.6821617178096493,
+          "weighted_f1": 0.7360903099425197,
+          "roc_auc_ovr_macro": 0.8812246723426437,
+          "roc_auc_ovr_weighted": 0.9000692647813127,
+          "per_class_roc_auc": {
+            "Dropout": 0.9062009327177708,
+            "Enrolled": 0.8083493598073358,
+            "Graduate": 0.9291237245028242
+          },
+          "dropout_recall": 0.6866197183098591,
+          "dropout_precision": 0.8057851239669421,
+          "enrolled_recall": 0.5786163522012578,
+          "enrolled_precision": 0.4107142857142857,
+          "graduate_recall": 0.8031674208144797,
+          "graduate_precision": 0.847255369928401,
+          "classification_report": {
+            "Dropout": {
+              "precision": 0.8057851239669421,
+              "recall": 0.6866197183098591,
+              "f1-score": 0.7414448669201521,
+              "support": 284.0
+            },
+            "Enrolled": {
+              "precision": 0.4107142857142857,
+              "recall": 0.5786163522012578,
+              "f1-score": 0.4804177545691906,
+              "support": 159.0
+            },
+            "Graduate": {
+              "precision": 0.847255369928401,
+              "recall": 0.8031674208144797,
+              "f1-score": 0.8246225319396051,
+              "support": 442.0
+            },
+            "accuracy": 0.7254237288135593,
+            "macro avg": {
+              "precision": 0.6879182598698762,
+              "recall": 0.6894678304418655,
+              "f1-score": 0.6821617178096493,
+              "support": 885.0
+            },
+            "weighted avg": {
+              "precision": 0.7555179888627528,
+              "recall": 0.7254237288135593,
+              "f1-score": 0.7360903099425197,
+              "support": 885.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              195,
+              62,
+              27
+            ],
+            [
+              30,
+              92,
+              37
+            ],
+            [
+              17,
+              70,
+              355
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "permutation_importance": [
+    {
+      "feature": "Curricular units 1st sem (approved)",
+      "label_id": "Jumlah mata kuliah lulus Sem 1",
+      "importance_mean": 0.2309453723457518,
+      "importance_std": 0.014485807045787707
+    },
+    {
+      "feature": "Tuition fees up to date",
+      "label_id": "Pembayaran UKT / biaya kuliah lancar",
+      "importance_mean": 0.04630202876344914,
+      "importance_std": 0.0076210315293343016
+    },
+    {
+      "feature": "Curricular units 1st sem (enrolled)",
+      "label_id": "Jumlah mata kuliah diambil Sem 1",
+      "importance_mean": 0.04547842064458069,
+      "importance_std": 0.008730831952423785
+    },
+    {
+      "feature": "Course",
+      "label_id": "Program studi",
+      "importance_mean": 0.03824561658706291,
+      "importance_std": 0.008376421973513959
+    },
+    {
+      "feature": "Curricular units 1st sem (grade)",
+      "label_id": "Rata-rata nilai Sem 1 (skala 0–20)",
+      "importance_mean": 0.026767966736115634,
+      "importance_std": 0.005831337329831296
+    },
+    {
+      "feature": "Unemployment rate",
+      "label_id": "Tingkat pengangguran daerah (%)",
+      "importance_mean": 0.02284888537717317,
+      "importance_std": 0.007837142068075387
+    },
+    {
+      "feature": "Curricular units 1st sem (credited)",
+      "label_id": "Mata kuliah diakui (konversi) Sem 1",
+      "importance_mean": 0.018344583467515847,
+      "importance_std": 0.005918860606244661
+    },
+    {
+      "feature": "Mother's qualification",
+      "label_id": "Pendidikan ibu (kode UCI)",
+      "importance_mean": 0.016899244262040754,
+      "importance_std": 0.0076856226291324705
+    },
+    {
+      "feature": "Gender",
+      "label_id": "Jenis kelamin (1 = laki-laki, 0 = perempuan)",
+      "importance_mean": 0.016414288170583193,
+      "importance_std": 0.006508524275694012
+    },
+    {
+      "feature": "Curricular units 1st sem (evaluations)",
+      "label_id": "Jumlah ujian/evaluasi diikuti Sem 1",
+      "importance_mean": 0.012212451278921047,
+      "importance_std": 0.008707042640896277
+    },
+    {
+      "feature": "Scholarship holder",
+      "label_id": "Penerima beasiswa",
+      "importance_mean": 0.01015090422063376,
+      "importance_std": 0.00463675866128011
+    },
+    {
+      "feature": "Application order",
+      "label_id": "Urutan pilihan prodi (0 = utama)",
+      "importance_mean": 0.009953048308975077,
+      "importance_std": 0.0029303207321773415
+    },
+    {
+      "feature": "Mother's occupation",
+      "label_id": "Pekerjaan ibu (kode UCI)",
+      "importance_mean": 0.009697789084797747,
+      "importance_std": 0.008357824944513008
+    },
+    {
+      "feature": "Father's occupation",
+      "label_id": "Pekerjaan ayah (kode UCI)",
+      "importance_mean": 0.009677423912379335,
+      "importance_std": 0.00743485608331318
+    },
+    {
+      "feature": "Curricular units 1st sem (without evaluations)",
+      "label_id": "Mata kuliah tanpa ujian/nilai Sem 1",
+      "importance_mean": 0.007899208925776231,
+      "importance_std": 0.0017479082264410496
+    },
+    {
+      "feature": "Debtor",
+      "label_id": "Memiliki tunggakan biaya kuliah",
+      "importance_mean": 0.007535166340867653,
+      "importance_std": 0.004848071756759361
+    },
+    {
+      "feature": "Previous qualification",
+      "label_id": "Pendidikan terakhir sebelum masuk",
+      "importance_mean": 0.006975131478601412,
+      "importance_std": 0.003251026602598583
+    },
+    {
+      "feature": "Application mode",
+      "label_id": "Jalur pendaftaran",
+      "importance_mean": 0.004663940148377492,
+      "importance_std": 0.004877514788094205
+    },
+    {
+      "feature": "Displaced",
+      "label_id": "Mahasiswa perantau / luar daerah",
+      "importance_mean": 0.0034095123202628236,
+      "importance_std": 0.0038667861687406223
+    },
+    {
+      "feature": "Father's qualification",
+      "label_id": "Pendidikan ayah (kode UCI)",
+      "importance_mean": 0.0030426061463557346,
+      "importance_std": 0.005151281466139004
+    },
+    {
+      "feature": "Age at enrollment",
+      "label_id": "Usia saat mendaftar (tahun)",
+      "importance_mean": 0.002699506615087051,
+      "importance_std": 0.004229102089718973
+    },
+    {
+      "feature": "Nacionality",
+      "label_id": "Kewarganegaraan (kode UCI)",
+      "importance_mean": 0.001665381857264007,
+      "importance_std": 0.002458299045616616
+    },
+    {
+      "feature": "Daytime/evening attendance",
+      "label_id": "Waktu kuliah (1 = pagi/siang, 0 = malam)",
+      "importance_mean": 0.0011147717983698217,
+      "importance_std": 0.0025442048033704505
+    },
+    {
+      "feature": "GDP",
+      "label_id": "Pertumbuhan PDB regional",
+      "importance_mean": 0.00037484444232444383,
+      "importance_std": 0.0029006511160254295
+    },
+    {
+      "feature": "International",
+      "label_id": "Mahasiswa internasional",
+      "importance_mean": 6.502482423576724e-05,
+      "importance_std": 0.0007532282694567325
+    },
+    {
+      "feature": "Educational special needs",
+      "label_id": "Kebutuhan pendidikan khusus",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "Marital status",
+      "label_id": "Status pernikahan",
+      "importance_mean": -0.00204476566785133,
+      "importance_std": 0.0020527730951547204
+    },
+    {
+      "feature": "Previous qualification (grade)",
+      "label_id": "Nilai pendidikan sebelumnya (skala 0–200)",
+      "importance_mean": -0.0025270444169108062,
+      "importance_std": 0.0032651375823671835
+    },
+    {
+      "feature": "Inflation rate",
+      "label_id": "Tingkat inflasi (%)",
+      "importance_mean": -0.0035699410146704746,
+      "importance_std": 0.0031902899824392296
+    },
+    {
+      "feature": "Admission grade",
+      "label_id": "Nilai ujian masuk (skala 0–200)",
+      "importance_mean": -0.003655021139665878,
+      "importance_std": 0.003926412055266549
+    }
+  ],
+  "error_analysis": {
+    "overall_error_rate": 0.25649717514124293,
+    "confusion_breakdown": {
+      "Dropout": {
+        "total": 284,
+        "pred_counts": {
+          "Dropout": 209,
+          "Graduate": 42,
+          "Enrolled": 33
+        },
+        "accuracy": 0.7359154929577465
+      },
+      "Enrolled": {
+        "total": 159,
+        "pred_counts": {
+          "Graduate": 67,
+          "Enrolled": 54,
+          "Dropout": 38
+        },
+        "accuracy": 0.33962264150943394
+      },
+      "Graduate": {
+        "total": 442,
+        "pred_counts": {
+          "Graduate": 395,
+          "Enrolled": 26,
+          "Dropout": 21
+        },
+        "accuracy": 0.8936651583710408
+      }
+    },
+    "subgroups": {
+      "Kelompok Nilai Sem 1": [
+        {
+          "group": "Nilai 0 (tanpa lulus)",
+          "count": 136,
+          "error_rate": 0.1470588235294118,
+          "accuracy": 0.8529411764705882,
+          "dropout_recall": 0.9636363636363636,
+          "enrolled_recall": 0.21428571428571427
+        },
+        {
+          "group": "Nilai 0.1–11.9",
+          "count": 230,
+          "error_rate": 0.33043478260869563,
+          "accuracy": 0.6695652173913044,
+          "dropout_recall": 0.7,
+          "enrolled_recall": 0.47692307692307695
+        },
+        {
+          "group": "Nilai >= 12.0",
+          "count": 519,
+          "error_rate": 0.2524084778420038,
+          "accuracy": 0.7475915221579962,
+          "dropout_recall": 0.5,
+          "enrolled_recall": 0.25
+        }
+      ],
+      "Kelompok Usia Masuk": [
+        {
+          "group": "<= 20 tahun",
+          "count": 490,
+          "error_rate": 0.2551020408163265,
+          "accuracy": 0.7448979591836735,
+          "dropout_recall": 0.6542056074766355,
+          "enrolled_recall": 0.30434782608695654
+        },
+        {
+          "group": "21–25 tahun",
+          "count": 180,
+          "error_rate": 0.3111111111111111,
+          "accuracy": 0.6888888888888889,
+          "dropout_recall": 0.6724137931034483,
+          "enrolled_recall": 0.358974358974359
+        },
+        {
+          "group": "> 25 tahun",
+          "count": 215,
+          "error_rate": 0.21395348837209305,
+          "accuracy": 0.786046511627907,
+          "dropout_recall": 0.8403361344537815,
+          "enrolled_recall": 0.42857142857142855
+        }
+      ],
+      "Pembayaran Kuliah Lancar": [
+        {
+          "group": "Lancar (1)",
+          "count": 776,
+          "error_rate": 0.2719072164948454,
+          "accuracy": 0.7280927835051546,
+          "dropout_recall": 0.6178010471204188,
+          "enrolled_recall": 0.3576158940397351
+        },
+        {
+          "group": "Menunggak (0)",
+          "count": 109,
+          "error_rate": 0.14678899082568808,
+          "accuracy": 0.8532110091743119,
+          "dropout_recall": 0.978494623655914,
+          "enrolled_recall": 0.0
+        }
+      ],
+      "Status Beasiswa": [
+        {
+          "group": "Non-Beasiswa",
+          "count": 680,
+          "error_rate": 0.27647058823529413,
+          "accuracy": 0.7235294117647059,
+          "dropout_recall": 0.7547169811320755,
+          "enrolled_recall": 0.39097744360902253
+        },
+        {
+          "group": "Penerima Beasiswa",
+          "count": 205,
+          "error_rate": 0.19024390243902434,
+          "accuracy": 0.8097560975609757,
+          "dropout_recall": 0.47368421052631576,
+          "enrolled_recall": 0.07692307692307693
+        }
+      ]
+    },
+    "false_negative_dropout_as_graduate": {
+      "count": 42,
+      "median_sem1_grade": 12.95,
+      "median_sem1_approved": 5.0,
+      "pct_tuition_up_to_date": 97.61904761904762
+    }
+  },
+  "threshold_validation_oof": {
+    "safe_max": 0.25,
+    "warn_max": 0.5,
+    "zone_aman_count": 2117,
+    "zone_aman_actual_dropout_rate": 0.08360888049126122,
+    "zone_waspada_count": 429,
+    "zone_waspada_actual_dropout_rate": 0.337995337995338,
+    "zone_berisiko_count": 993,
+    "zone_berisiko_actual_dropout_rate": 0.8207452165156093,
+    "recall_at_waspada_or_berisiko": 0.8443271767810027
+  }
+}
