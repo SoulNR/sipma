@@ -204,20 +204,20 @@ export default function App() {
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur px-4 sm:px-6 lg:px-8 py-3">
           <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-start sm:items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="inline-flex md:hidden items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-800 hover:bg-zinc-100 cursor-pointer"
+                className="inline-flex md:hidden shrink-0 mt-0.5 sm:mt-0 items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-800 hover:bg-zinc-100 cursor-pointer"
                 aria-label="Buka menu"
               >
                 <Menu className="h-4 w-4" />
               </button>
               <div className="min-w-0">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 truncate">
+                <h1 className="text-base sm:text-xl font-bold tracking-tight text-zinc-950 leading-snug">
                   {pageMeta.title}
                 </h1>
-                <p className="text-xs sm:text-sm text-zinc-500 truncate">
+                <p className="text-xs sm:text-sm text-zinc-500 leading-snug mt-0.5">
                   {pageMeta.desc}
                 </p>
               </div>
