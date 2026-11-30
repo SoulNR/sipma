@@ -217,7 +217,7 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                   <Label>Nilai Rata-rata Semester 1 (skala 0–20)</Label>
                   <Input
                     type="number"
-                    step="0.1"
+                    step="any"
                     min="0"
                     max="20"
                     value={sem1Grade}
@@ -228,7 +228,7 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                   <Label>Nilai Rata-rata Semester 2 (catatan pembanding)</Label>
                   <Input
                     type="number"
-                    step="0.1"
+                    step="any"
                     min="0"
                     max="20"
                     value={sem2Note}

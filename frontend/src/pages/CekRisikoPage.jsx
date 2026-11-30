@@ -132,7 +132,7 @@ export default function CekRisikoPage({ username, meta }) {
                   <Label>Nilai Rata-rata Sem 1 (0–20)</Label>
                   <Input
                     type="number"
-                    step="0.1"
+                    step="any"
                     min="0"
                     max="20"
                     value={form['Curricular units 1st sem (grade)'] ?? 12.3}
@@ -183,7 +183,7 @@ export default function CekRisikoPage({ username, meta }) {
                   <Label>Nilai Ujian Masuk (0–200)</Label>
                   <Input
                     type="number"
-                    step="0.5"
+                    step="any"
                     min="95"
                     max="190"
                     value={form['Admission grade'] ?? 126}
@@ -261,7 +261,7 @@ export default function CekRisikoPage({ username, meta }) {
                     <Label>Nilai Kualifikasi Sebelumnya (0–200)</Label>
                     <Input
                       type="number"
-                      step="0.5"
+                      step="any"
                       min="95"
                       max="190"
                       value={form['Previous qualification (grade)'] ?? 133}

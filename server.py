@@ -634,9 +634,42 @@ def api_batch_template() -> Response:
         "Usia",
     ]
     ws.append(headers)
-    ws.append(["Andi Pratama", 14.5, 6, 6, "Lancar", "Ya", "Tidak", 19])
-    ws.append(["Budi Santoso", 11.2, 6, 3, "Lancar", "Tidak", "Tidak", 20])
-    ws.append(["Citra Dewi", 7.8, 6, 1, "Menunggak", "Tidak", "Ya", 22])
+    samples = [
+        ["Andi Pratama", 14.50, 6, 6, "Lancar", "Ya", "Tidak", 19],
+        ["Budi Santoso", 11.25, 6, 3, "Lancar", "Tidak", "Tidak", 20],
+        ["Citra Dewi", 7.80, 6, 1, "Menunggak", "Tidak", "Ya", 22],
+    ]
+    for s in samples:
+        ws.append(s)
+
+    thin_side = Side(style="thin", color="E4E4E7")
+    cell_border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
+    hdr_fill = PatternFill("solid", fgColor="18181B")
+    hdr_font = Font(bold=True, size=10, color="FAFAFA")
+    ws.row_dimensions[1].height = 24
+    for cell in ws[1]:
+        cell.fill = hdr_fill
+        cell.font = hdr_font
+        cell.border = cell_border
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    for r_idx in range(2, len(samples) + 2):
+        ws.row_dimensions[r_idx].height = 20
+        for c_idx, cell in enumerate(ws[r_idx], start=1):
+            cell.border = cell_border
+            cell.font = Font(size=9.5, color="09090B")
+            cell.alignment = Alignment(horizontal="left" if c_idx == 1 else "center", vertical="center")
+            if c_idx == 2:
+                cell.number_format = "0.00"
+
+    for col_letter, width in [("A", 22), ("B", 13), ("C", 15), ("D", 14), ("E", 14), ("F", 12), ("G", 13), ("H", 10)]:
+        ws.column_dimensions[col_letter].width = width
+
+    ws.page_setup.orientation = ws.ORIENTATION_LANDSCAPE
+    ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
 
     buf = io.BytesIO()
     wb.save(buf)

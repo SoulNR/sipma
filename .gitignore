@@ -15,5 +15,6 @@ frontend/node_modules/
 
 # Temporary & QA files
 qa_screenshots/
+video/
 .ipynb_checkpoints/
 *.log
