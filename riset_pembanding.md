@@ -6,7 +6,7 @@ Dokumen ini merangkum hasil penelusuran langsung terhadap **4 repositori GitHub*
 
 ## 1. Ringkasan Perbandingan 4 Proyek UCI #697 + 1 Referensi Streamlit
 
-| Aspek | Proyek 1: `ranga4all1/student-dropout-and-success-prediction` | Proyek 2: `antoniomacu/End-to-end-Drop-Out-Project` | Proyek 3: `annakepowicz/Students-dropout-prediction` | Proyek 4: `alecngo/Predict-students-dropout-and-academic-success` | Referensi UI: `dahimbis/Predicting-student-performance-using-Machine-Learning---Streamlit-App` | **EduGuard (Proyek Ini)** |
+| Aspek | Proyek 1: `ranga4all1/student-dropout-and-success-prediction` | Proyek 2: `antoniomacu/End-to-end-Drop-Out-Project` | Proyek 3: `annakepowicz/Students-dropout-prediction` | Proyek 4: `alecngo/Predict-students-dropout-and-academic-success` | Referensi UI: `dahimbis/Predicting-student-performance-using-Machine-Learning---Streamlit-App` | **SIPMA (Proyek Ini)** |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Dataset** | UCI #697 (4.424 baris) | UCI #697 (4.424 baris) | UCI #697 (4.424 baris) | UCI #697 (4.424 baris) | Dataset skor belajar & CGPA skala 5.0 (berbeda) | **UCI #697 terverifikasi (4.424 baris, 36 fitur)** |
 | **Model yang Diuji** | Logistic Regression, Decision Tree, Random Forest, XGBoost | XGBoost & pembanding klasik | Logistic Regression (custom & sklearn), ablatif L1/L2/Poly | LogReg, KNN, Decision Tree, Random Forest, SVM, Keras Deep Learning | Linear Regression & Random Forest | **Tepat 3 model: Logistic Regression, Random Forest, HistGradientBoosting** |
@@ -57,5 +57,5 @@ Dokumen ini merangkum hasil penelusuran langsung terhadap **4 repositori GitHub*
 
 ---
 
-## 3. Kesimpulan Posisi EduGuard
-Dari keempat proyek UCI #697 dan referensi UI di atas, hampir semuanya **berhenti di notebook/API** atau **kurang memperhatikan kebocoran informasi semester 2** serta **kurang ramah bagi pengguna awam**. **EduGuard** menggabungkan disiplin ML yang bersih (`Pipeline`, `StratifiedKFold`, `RandomizedSearchCV`, uji kebocoran fitur semester 2, evaluasi fokus `Recall Dropout` dan `Macro-F1`, serta `permutation_importance`) dengan antarmuka Streamlit minimalis berbahasa Indonesia sederhana yang dapat langsung diuji lewat komputer lokal maupun server aaPanel.
+## 3. Kesimpulan Posisi SIPMA
+Dari keempat proyek UCI #697 dan referensi UI di atas, hampir semuanya **berhenti di notebook/API** atau **kurang memperhatikan kebocoran informasi semester 2** serta **kurang ramah bagi pengguna awam**. **SIPMA** menggabungkan disiplin ML yang bersih (`Pipeline`, `StratifiedKFold`, `RandomizedSearchCV`, uji kebocoran fitur semester 2, evaluasi fokus `Recall Dropout` dan `Macro-F1`, serta `permutation_importance`) dengan antarmuka Streamlit minimalis berbahasa Indonesia sederhana yang dapat langsung diuji lewat komputer lokal maupun server aaPanel.

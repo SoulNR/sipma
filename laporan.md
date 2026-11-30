@@ -1,7 +1,7 @@
-# Laporan Proyek Mini Machine Learning End-to-End: EduGuard
+# Laporan Proyek Mini Machine Learning End-to-End: SIPMA
 
 **Judul:** Prediksi Risiko Putus Kuliah dan Keberhasilan Akademik Mahasiswa Menggunakan Machine Learning  
-**Nama Sistem:** EduGuard — *Sistem Peringatan Dini Risiko Putus Kuliah*  
+**Nama Sistem:** SIPMA — *Sistem Peringatan Dini Risiko Putus Kuliah*  
 **Lingkungan Teruji:** Python 3.14.4, scikit-learn 1.9.1, Streamlit 1.67.0 (CPU-only)
 
 ---
@@ -54,7 +54,7 @@ Fitur semester 2 (`Curricular units 2nd sem (grade)`, `approved`, `evaluations`,
 | Random Forest | 0,7175 | 0,7593 | 0,6663 | 0,7107 | 0,8615 | 0,8819 |
 | HistGradientBoosting | 0,7107 | 0,7254 | 0,6713 | 0,6822 | 0,8621 | 0,8812 |
 
-**Konsekuensi praktis:** Menyertakan fitur semester 2 menaikkan *Macro-F1* hingga **+0,0444** pada Random Forest dan *ROC-AUC OvR* hingga **+0,0228**. Namun karena misi EduGuard adalah **peringatan dini akhir semester 1**, maka model produksi yang di-deploy sengaja **mengeluarkan seluruh 6 fitur semester 2** dan hanya menggunakan **30 fitur awal** agar bebas dari kebocoran informasi masa depan.
+**Konsekuensi praktis:** Menyertakan fitur semester 2 menaikkan *Macro-F1* hingga **+0,0444** pada Random Forest dan *ROC-AUC OvR* hingga **+0,0228**. Namun karena misi SIPMA adalah **peringatan dini akhir semester 1**, maka model produksi yang di-deploy sengaja **mengeluarkan seluruh 6 fitur semester 2** dan hanya menggunakan **30 fitur awal** agar bebas dari kebocoran informasi masa depan.
 
 ---
 
@@ -127,7 +127,7 @@ Lima fitur teratas yang paling menurunkan *Macro-F1* saat diacak nilainya:
 
 ---
 
-## 6. Deployment Aplikasi Web "EduGuard"
+## 6. Deployment Aplikasi Web "SIPMA"
 Aplikasi dibangun dengan **Streamlit** (`app.py`) dengan desain minimalis terang (latar putih, font Inter, satu warna aksen biru `#0071E3`, responsif di layar `390px` dan `1440px`, tanpa login/cloud/emoji). Formulir `Cek Risiko` hanya menampilkan **10 fitur terpenting** dalam skala asli dataset (nilai `0–20`), sementara 20 fitur lain terisi otomatis dari median/modus data latih di dalam bagian *Pengaturan lanjutan*.
 
 Aturan ambang simulasi berdasarkan peluang `Dropout` (`< 25%` **Aman**, `25%–49,9%` **Waspada**, `>= 50%` **Berisiko**) telah dicek pada probabilitas *out-of-fold* CV data latih: tingkat dropout aktual di zona Aman hanya **8,36%**, zona Waspada **33,80%**, dan zona Berisiko **82,07%** (cakupan deteksi gabungan Waspada + Berisiko mencapai **84,43%** dari seluruh kasus Dropout).
@@ -136,30 +136,30 @@ Aturan ambang simulasi berdasarkan peluang `Dropout` (`< 25%` **Aman**, `25%–4
 
 ## 7. Keterbatasan & Kesimpulan
 - **Keterbatasan:** Data berasal dari Portugal (bukan kampus Indonesia), sehingga skala nilai (`0–20`) dan konteks sosioekonomi berbeda; tidak mencatat faktor psikologis, kesehatan, atau perubahan ekonomi mendadak setelah semester 1; prediksi mengandung ketidakpastian dan **bukan sebab-akibat**.
-- **Kesimpulan:** EduGuard berhasil membangun alur ML end-to-end yang jujur secara ilmiah — menghindari kebocoran data semester 2, mengutamakan deteksi dini kelas `Dropout` (`73,59%` recall, `0,9004` AUC), serta menyajikan hasil simulasi dalam antarmuka web yang mudah dipahami orang awam.
+- **Kesimpulan:** SIPMA berhasil membangun alur ML end-to-end yang jujur secara ilmiah — menghindari kebocoran data semester 2, mengutamakan deteksi dini kelas `Dropout` (`73,59%` recall, `0,9004` AUC), serta menyajikan hasil simulasi dalam antarmuka web yang mudah dipahami orang awam.
 
 ---
 
 ## 8. Outline 10 Slide Presentasi
-1. **Slide 1 — Judul & Latar Belakang:** EduGuard: Sistem Peringatan Dini Risiko Putus Kuliah; urgensi intervensi sejak akhir semester 1.
+1. **Slide 1 — Judul & Latar Belakang:** SIPMA: Sistem Peringatan Dini Risiko Putus Kuliah; urgensi intervensi sejak akhir semester 1.
 2. **Slide 2 — Rumusan Masalah & Tujuan Bisnis:** Klasifikasi 3 kelas (`Dropout`, `Enrolled`, `Graduate`); mengapa kesalahan meloloskan `Dropout` paling berbahaya.
 3. **Slide 3 — Sumber & Verifikasi Dataset UCI #697:** 4.424 baris, 36 fitur, asal Portalegre Portugal, lisensi CC BY 4.0, 0 missing/duplikat, distribusi kelas timpang (50% / 32% / 18%).
 4. **Slide 4 — Temuan EDA & Kualitas Data:** Nilai 0 semester 1 (718 kasus) sebagai sinyal valid, korelasi mata kuliah lulus & kelancaran pembayaran UKT.
-5. **Slide 5 — Uji Kebocoran Data (*Data Leakage*):** Perbandingan performa Dengan vs Tanpa Semester 2; mengapa EduGuard memilih 30 fitur Semester 1.
+5. **Slide 5 — Uji Kebocoran Data (*Data Leakage*):** Perbandingan performa Dengan vs Tanpa Semester 2; mengapa SIPMA memilih 30 fitur Semester 1.
 6. **Slide 6 — Metodologi & 3 Model Pipeline:** Split 80:20 terkunci, `Pipeline` (`OneHotEncoder` + `StandardScaler`), `StratifiedKFold(5)`, dan `RandomizedSearchCV`.
 7. **Slide 7 — Hasil Tuning & Dampak `class_weight`:** Tabel perbandingan 3 model, trade-off `class_weight='balanced'` terhadap `Enrolled` vs `Dropout`.
 8. **Slide 8 — Evaluasi Mendalam & Error Analysis:** Confusion Matrix 3×3, ROC-AUC OvR (`0,9004` Dropout), mengapa `Enrolled` sulit, dan 42 kasus false negative.
-9. **Slide 9 — Interpretasi Fitur & Demo Aplikasi EduGuard:** Top 5 *Permutation Importance* (non-kausal) + cuplikan alur form 10 fitur hingga status Aman/Waspada/Berisiko.
+9. **Slide 9 — Interpretasi Fitur & Demo Aplikasi SIPMA:** Top 5 *Permutation Importance* (non-kausal) + cuplikan alur form 10 fitur hingga status Aman/Waspada/Berisiko.
 10. **Slide 10 — Etika, Batasan, & Kesimpulan:** Penegasan bukan alat menghakimi mahasiswa, bukan data kampus lokal, dan rencana pengembangan lanjutan.
 
 ---
 
 ## 9. Naskah Video Demo Kreatif (Durasi 6 Menit — 4 Anggota Kelompok)
-**Konsep Kreatif:** *"Rapat Evaluasi Awal Semester Tim Akademik Kampus"* — dibawakan santai namun terstruktur seperti simulasi nyata tim data & dosen wali yang sedang menguji purwarupa aplikasi EduGuard.
+**Konsep Kreatif:** *"Rapat Evaluasi Awal Semester Tim Akademik Kampus"* — dibawakan santai namun terstruktur seperti simulasi nyata tim data & dosen wali yang sedang menguji purwarupa aplikasi SIPMA.
 
 | Waktu | Pembicara | Layar yang Ditampilkan | Naskah Bicara (Ringkas & Alami) |
 | :--- | :--- | :--- | :--- |
-| **0:00 – 1:15** (75 dtk) | **Anggota 1 (Pembawa Masalah & Data)** | Slide 1–4 & Tab **Eksplorasi Data (EDA)** di menu **Perbandingan Model** | *"Halo semuanya! Bayangkan di akhir semester pertama ada ribuan mahasiswa baru—bagaimana dosen wali tahu siapa yang diam-diam terancam putus kuliah sebelum terlambat? Untuk tugas ML ini, kami membangun EduGuard memakai dataset resmi UCI berisi 4.424 mahasiswa dan 36 fitur. Di tab Eksplorasi Data ini terlihat datanya bersih tanpa missing value, tapi jumlah kelasnya tidak seimbang dan nilai 0 di semester 1 ternyata sinyal penting mahasiswa gagal lulus mata kuliah."* |
-| **1:15 – 2:45** (90 dtk) | **Anggota 2 (Arsitek ML & Data Leakage)** | Notebook `eduguard_pipeline.ipynb` & Tab **Uji Kebocoran Sem 2** di **Perbandingan Model** | *"Sebelum melatih model, kami mengunci 20% data uji (885 mahasiswa) agar tidak bocor. Kami juga menguji jebakan data leakage: kalau nilai semester 2 ikut dimasukkan, Macro-F1 Random Forest naik jadi 0,711. Tapi untuk peringatan dini, menunggu semester 2 sudah telat! Karena itu EduGuard hanya memakai 30 fitur awal. Kami membandingkan Logistic Regression, Random Forest, dan HistGradientBoosting dalam scikit-learn Pipeline pakai 5-fold Stratified CV dan RandomizedSearchCV."* |
+| **0:00 – 1:15** (75 dtk) | **Anggota 1 (Pembawa Masalah & Data)** | Slide 1–4 & Tab **Eksplorasi Data (EDA)** di menu **Perbandingan Model** | *"Halo semuanya! Bayangkan di akhir semester pertama ada ribuan mahasiswa baru—bagaimana dosen wali tahu siapa yang diam-diam terancam putus kuliah sebelum terlambat? Untuk tugas ML ini, kami membangun SIPMA memakai dataset resmi UCI berisi 4.424 mahasiswa dan 36 fitur. Di tab Eksplorasi Data ini terlihat datanya bersih tanpa missing value, tapi jumlah kelasnya tidak seimbang dan nilai 0 di semester 1 ternyata sinyal penting mahasiswa gagal lulus mata kuliah."* |
+| **1:15 – 2:45** (90 dtk) | **Anggota 2 (Arsitek ML & Data Leakage)** | Notebook `sipma_pipeline.ipynb` & Tab **Uji Kebocoran Sem 2** di **Perbandingan Model** | *"Sebelum melatih model, kami mengunci 20% data uji (885 mahasiswa) agar tidak bocor. Kami juga menguji jebakan data leakage: kalau nilai semester 2 ikut dimasukkan, Macro-F1 Random Forest naik jadi 0,711. Tapi untuk peringatan dini, menunggu semester 2 sudah telat! Karena itu SIPMA hanya memakai 30 fitur awal. Kami membandingkan Logistic Regression, Random Forest, dan HistGradientBoosting dalam scikit-learn Pipeline pakai 5-fold Stratified CV dan RandomizedSearchCV."* |
 | **2:45 – 4:15** (90 dtk) | **Anggota 3 (Evaluator & Interpretasi)** | Tab **Evaluasi & Faktor** (Confusion Matrix & Permutation Importance) di **Perbandingan Model** | *"Hasilnya menarik! Memakai `class_weight='balanced'` memang menaikkan tebakan kelas Enrolled, tapi justru menurunkan Recall Dropout dari 73,6% jadi 66,6%. Padahal melewatkan mahasiswa Dropout paling berisiko. Jadi kami memilih Logistic Regression tanpa pembobotan karena Accuracy-nya tertinggi (74,35%), Recall Dropout tertinggi (73,59%), CV-nya stabil, dan ukurannya cuma 7 KB. Dari error analysis, kelas Enrolled paling sulit ditebak, dan faktor teratas seperti jumlah matkul lulus Sem 1 serta pembayaran lancar sifatnya korelasi statistik, bukan sebab-akibat."* |
-| **4:15 – 6:00** (105 dtk) | **Anggota 4 (Demo Live App & Etika)** | Halaman **Mulai Di Sini** (form cepat 2 kolom), **Cek Risiko** (klik contoh Profil Risiko Tinggi & buka *Pengaturan lanjutan*), lalu **Tentang dan Batasan** | *"Sekarang saya demokan langsung aplikasinya! Halaman utama Mulai Di Sini dibuat sangat sederhana bagi pengguna awam: cukup isi Data Mahasiswa di kiri dan tekan Lihat Hasil Prediksi untuk melihat peluang 3 kelas serta 3 faktor utama di kanan. Di menu Cek Risiko, tersedia simulasi lengkap 10 faktor utama skala asli 0–20 dan 20 fitur pelengkap di Pengaturan lanjutan yang otomatis terisi median/modus data latih, beserta status Aman/Waspada/Berisiko. Terakhir di Tentang dan Batasan, kami tegaskan bahwa EduGuard hanyalah alat belajar simulasi—bukan data kampus kita dan tidak boleh dipakai menentukan nasib mahasiswa sungguhan. Terima kasih!"* |
+| **4:15 – 6:00** (105 dtk) | **Anggota 4 (Demo Live App & Etika)** | Halaman **Mulai Di Sini** (form cepat 2 kolom), **Cek Risiko** (klik contoh Profil Risiko Tinggi & buka *Pengaturan lanjutan*), lalu **Tentang dan Batasan** | *"Sekarang saya demokan langsung aplikasinya! Halaman utama Mulai Di Sini dibuat sangat sederhana bagi pengguna awam: cukup isi Data Mahasiswa di kiri dan tekan Lihat Hasil Prediksi untuk melihat peluang 3 kelas serta 3 faktor utama di kanan. Di menu Cek Risiko, tersedia simulasi lengkap 10 faktor utama skala asli 0–20 dan 20 fitur pelengkap di Pengaturan lanjutan yang otomatis terisi median/modus data latih, beserta status Aman/Waspada/Berisiko. Terakhir di Tentang dan Batasan, kami tegaskan bahwa SIPMA hanyalah alat belajar simulasi—bukan data kampus kita dan tidak boleh dipakai menentukan nasib mahasiswa sungguhan. Terima kasih!"* |

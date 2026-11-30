@@ -32,7 +32,7 @@ Aplikasi web peringatan dini berbasis Machine Learning untuk memprediksi peluang
 ├── utils.py                  # Validasi input, preprocessing, klasifikasi & faktor lokal
 ├── train_model.py            # Pelatihan, CV, tuning, uji leakage & penyimpanan model
 ├── model.joblib              # Pipeline model Logistic Regression terlatih
-├── eduguard_colab.ipynb      # Notebook pipeline lengkap (siap Google Colab)
+├── sipma_colab.ipynb      # Notebook pipeline lengkap (siap Google Colab)
 ├── frontend/                 # Frontend React + Tailwind + Shadcn UI (termasuk dist/)
 ├── data/raw_uci/data.csv     # Dataset UCI #697 terverifikasi
 ├── artifacts/                # Ringkasan metrik & EDA (metrics_summary.json)

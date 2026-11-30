@@ -1,4 +1,4 @@
-"""Utilitas bersama untuk pipeline pelatihan dan aplikasi EduGuard."""
+"""Utilitas bersama untuk pipeline pelatihan dan aplikasi SIPMA."""
 
 from __future__ import annotations
 

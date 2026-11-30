@@ -1,4 +1,4 @@
-"""Skrip pelatihan end-to-end EduGuard: EDA, uji data leakage, CV, tuning, evaluasi, dan ekspor model."""
+"""Skrip pelatihan end-to-end SIPMA: EDA, uji data leakage, CV, tuning, evaluasi, dan ekspor model."""
 
 from __future__ import annotations
 

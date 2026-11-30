@@ -1,6 +1,6 @@
-# Panduan Belajar Cepat EduGuard (Untuk Anggota Kelompok Awam)
+# Panduan Belajar Cepat SIPMA (Untuk Anggota Kelompok Awam)
 
-Dokumen ini ditulis khusus supaya seluruh anggota kelompok paham alur proyek **EduGuard** tanpa perlu latar belakang coding atau matematika berat.
+Dokumen ini ditulis khusus supaya seluruh anggota kelompok paham alur proyek **SIPMA** tanpa perlu latar belakang coding atau matematika berat.
 
 ---
 
@@ -11,7 +11,7 @@ Dokumen ini ditulis khusus supaya seluruh anggota kelompok paham alur proyek **E
 4. **Siapkan Dapur Otomatis (Pipeline):** Pengubah kategori (*One-Hot Encoder*) dan penyama skala angka (*StandardScaler*) dimasukkan ke satu pipa agar dapur latihan dan dapur aplikasi persis sama.
 5. **Latih 3 Koki Berbeda & Cari Resep Terbaik (3 Model + CV + Tuning):** Kita adu 3 model (Logistic Regression, Random Forest, HistGradientBoosting) memakai 5 kali ujian latihan bergantian (*StratifiedKFold 5-fold*) dan pencarian setelan terbaik (*RandomizedSearchCV*).
 6. **Ujian Akhir & Cek Kesalahan (Evaluasi + Error Analysis):** Kita buka brankas 885 data uji, cek di kelompok mahasiswa mana model paling sering keliru.
-7. **Bungkus Jadi Aplikasi Web (Deployment):** Model terbaik disimpan ke `model.joblib` (`0,007 MB`) dan dipasang ke aplikasi web **EduGuard**.
+7. **Bungkus Jadi Aplikasi Web (Deployment):** Model terbaik disimpan ke `model.joblib` (`0,007 MB`) dan dipasang ke aplikasi web **SIPMA**.
 8. **Uji Coba Tampilan HP & Laptop (QA Visual):** Memastikan tombol, grafik, dan tabel nyaman dibuka di layar kecil (`390px`) maupun layar besar (`1440px`).
 
 ---

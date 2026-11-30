@@ -1,6 +1,6 @@
-# Panduan Deploy EduGuard di aaPanel (Linux, CPU-Only)
+# Panduan Deploy SIPMA di aaPanel (Linux, CPU-Only)
 
-Panduan ini ditulis langkah demi langkah untuk pengguna awam agar aplikasi **EduGuard** berjalan di server VPS Linux menggunakan **aaPanel**, lengkap dengan reverse proxy **Nginx + WebSocket** (wajib untuk Streamlit) dan **SSL HTTPS**.
+Panduan ini ditulis langkah demi langkah untuk pengguna awam agar aplikasi **SIPMA** berjalan di server VPS Linux menggunakan **aaPanel**, lengkap dengan reverse proxy **Nginx + WebSocket** (wajib untuk Streamlit) dan **SSL HTTPS**.
 
 > **Catatan Versi Teruji:** Proyek ini dikembangkan dan diuji pada **Python 3.14.4** (`scikit-learn==1.9.1`, `streamlit==1.67.0`). Paket yang di-pin di `requirements.txt` memerlukan Python **3.11 atau lebih baru** (disarankan **Python 3.12–3.14** pada aaPanel). Semua path di kode bersifat **relatif** (tidak ada `C:\...`) dan hanya membutuhkan **CPU** (tanpa GPU).
 
@@ -41,7 +41,7 @@ Siapkan folder `eduguard` di komputer Anda berisi file berikut (folder `.venv` l
    .venv/bin/python -c "import joblib; m = joblib.load('model.joblib'); print('Model OK:', m['model_name'])"
    ```
 
-## Langkah 4 — Jalankan EduGuard sebagai Service (Tetap Hidup Otomatis)
+## Langkah 4 — Jalankan SIPMA sebagai Service (Tetap Hidup Otomatis)
 Agar Streamlit tetap berjalan meski terminal ditutup, gunakan **Supervisor Manager** (tersedia di aaPanel App Store) atau buat service `systemd`.
 
 ### Opsi A (Mudah via aaPanel Supervisor Manager):
@@ -57,7 +57,7 @@ Agar Streamlit tetap berjalan meski terminal ditutup, gunakan **Supervisor Manag
 Buat file `/etc/systemd/system/eduguard.service`:
 ```ini
 [Unit]
-Description=EduGuard Streamlit App
+Description=SIPMA Streamlit App
 After=network.target
 
 [Service]

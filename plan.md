@@ -1,7 +1,7 @@
-# Rencana Kerja End-to-End Proyek EduGuard (8 Tahap)
+# Rencana Kerja End-to-End Proyek SIPMA (8 Tahap)
 
 **Judul Proyek:** Prediksi Risiko Putus Kuliah dan Keberhasilan Akademik Mahasiswa Menggunakan Machine Learning  
-**Nama Aplikasi:** EduGuard — *Sistem Peringatan Dini Risiko Putus Kuliah*  
+**Nama Aplikasi:** SIPMA — *Sistem Peringatan Dini Risiko Putus Kuliah*  
 **Lokasi Proyek:** `C:\Projects\eduguard`  
 **Prinsip Kerja:** Semua keputusan teknis dicatat beserta alasannya, setiap output diverifikasi dengan dijalankan langsung, tanpa deep learning/cloud/login, dan siap deploy di aaPanel (Linux, CPU-only, path relatif).
 
@@ -13,7 +13,7 @@
   1. Membuat folder `C:\Projects\eduguard` beserta struktur awal (`data/`, `models/`, `assets/`, `qa_screenshots/`, `.streamlit/`).
   2. Mengunduh dataset UCI (via `ucimlrepo` atau unduhan langsung arsip resmi UCI ID 697) dan memverifikasi metadata + hash/ukurannya.
   3. Mempelajari referensi GitHub (`dahimbis/Predicting-student-performance-using-Machine-Learning---Streamlit-App`) dan proyek pembanding lainnya di GitHub untuk `riset_pembanding.md`.
-  4. Mempelajari struktur menu publik & istilah pada SIKA Unindra (dari screenshot yang dilampirkan pengguna & halaman publik non-login jika ada) untuk inspirasi istilah yang akrab bagi mahasiswa, sekaligus mencatat kekurangan tampilannya agar desain EduGuard jauh lebih bersih.
+  4. Mempelajari struktur menu publik & istilah pada SIKA Unindra (dari screenshot yang dilampirkan pengguna & halaman publik non-login jika ada) untuk inspirasi istilah yang akrab bagi mahasiswa, sekaligus mencatat kekurangan tampilannya agar desain SIPMA jauh lebih bersih.
 - **Keputusan & Alasan:** Menggunakan virtual environment lokal agar versi library terkunci dan dapat direplikasi bersih saat deploy di aaPanel.
 
 ## Tahap 2: Eksplorasi Data (EDA) & Analisis Kebocoran Data (Data Leakage)
@@ -48,9 +48,9 @@
 - **Aktivitas:**
   1. Menyusun `utils.py` untuk pemuatan data, definisi grup fitur, validasi input, ringkasan kontribusi faktor lokal untuk input pengguna, dan definisi aturan ambang risiko.
   2. Menyusun `train_model.py` untuk melatih, mengevaluasi, menyimpan ringkasan metrik/grafik (`artifacts/metrics.json`), dan mengekspor `model.joblib` berukuran < 50 MB (berisi pipeline lengkap + metadata median/modus fitur default).
-  3. Menyusun dan **mengeksekusi penuh** Jupyter Notebook `eduguard_pipeline.ipynb` dari sel pertama sampai terakhir sehingga seluruh output dan grafik tersimpan di dalam `.ipynb`.
+  3. Menyusun dan **mengeksekusi penuh** Jupyter Notebook `sipma_pipeline.ipynb` dari sel pertama sampai terakhir sehingga seluruh output dan grafik tersimpan di dalam `.ipynb`.
 
-## Tahap 6: Aplikasi Web Streamlit "EduGuard"
+## Tahap 6: Aplikasi Web Streamlit "SIPMA"
 - **Tujuan:** Memenuhi rubrik *Deployment (15%)* dan spesifikasi desain minimalis Apple.
 - **Aktivitas:**
   1. Konfigurasi `.streamlit/config.toml` (tema terang, latar putih, headless, tanpa telemetry).
@@ -69,7 +69,7 @@
   2. `BELAJAR.md`: maksimal 3 halaman, bahasa awam + analogi, penjelasan angka asli proyek, 15 tanya-jawab dosen, dan 5 kuis latihan.
   3. `riset_pembanding.md`: ulasan jujur 3–4 proyek GitHub serupa pada dataset UCI ini.
   4. `DEPLOY_AAPANEL.md`: langkah deploy awam di aaPanel (upload, venv, pip install, systemd/supervisor service, Nginx reverse proxy **dengan dukungan WebSocket**, SSL).
-  5. `Jalankan EduGuard.bat` + shortcut di Desktop pengguna, serta `requirements.txt` dengan versi di-pin.
+  5. `Jalankan SIPMA.bat` + shortcut di Desktop pengguna, serta `requirements.txt` dengan versi di-pin.
 
 ## Tahap 8: Verifikasi Clean Venv & QA Visual Wajib (Browser Tool)
 - **Tujuan:** Memastikan nol error di lingkungan bersih dan tampilan sempurna di desktop maupun HP.
