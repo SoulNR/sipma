@@ -81,7 +81,7 @@ export default function LoginPage({ onLoginSuccess, theme, onToggleTheme }) {
             </Badge>
             <h1 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.08]">
               Deteksi Risiko Putus Kuliah,{' '}
-              <span className="italic text-zinc-600 dark:text-zinc-300">Sejak Semester 1.</span>
+              <span className="italic text-zinc-600 dark:text-zinc-300 whitespace-nowrap">Sejak Semester 1.</span>
             </h1>
             <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400">
               Lebih awal mengenali pola akademik, lebih tepat membantu mahasiswa.
