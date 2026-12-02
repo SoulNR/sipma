@@ -1,5 +1,5 @@
 import React from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { Contrast, Moon, Sun } from 'lucide-react'
 import {
   Area,
   AreaChart,
@@ -18,9 +18,9 @@ export function ThemeToggle({ theme, onToggle, className = '' }) {
       onClick={onToggle}
       aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
       title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${className}`}
+      className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer ${className}`}
     >
-      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {isDark ? <Sun className="h-4 w-4 stroke-[1.75]" /> : <Contrast className="h-4 w-4 stroke-[1.75]" />}
     </button>
   )
 }

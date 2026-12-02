@@ -177,13 +177,17 @@ export default function PerbandinganPage({ metricsData, theme = 'light' }) {
                   </tbody>
                 </table>
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Mengaktifkan <code className="rounded bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 text-xs">class_weight=&apos;balanced&apos;</code>{' '}
-                menaikkan tebakan kelas minoritas Enrolled (dari 33,96% ke 59,12% pada Logistic Regression), tetapi menurunkan
-                Recall Dropout dari 73,59% menjadi 66,55%. Karena melewatkan mahasiswa Dropout paling berbahaya,{' '}
-                <strong className="text-zinc-950 dark:text-zinc-50">Logistic Regression (class_weight=none, C=10.0, solver=lbfgs)</strong> dipilih: Accuracy tertinggi
-                (74,35%), Recall Dropout tertinggi (73,59%), dan Dropout ROC-AUC 0,9004.
-              </p>
+              <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 p-4 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 space-y-1.5">
+                <p className="font-semibold text-zinc-950 dark:text-zinc-50">Kesimpulan Singkat:</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>
+                    <strong>Logistic Regression (none) dipilih</strong> karena paling banyak menangkap mahasiswa berisiko putus kuliah (<strong>73,59%</strong>) dengan akurasi tertinggi (<strong>74,35%</strong>).
+                  </li>
+                  <li>
+                    Opsi <code className="rounded bg-zinc-200/70 dark:bg-zinc-800 px-1 py-0.5 text-xs">balanced</code> sengaja tidak dipakai karena justru menurunkan deteksi mahasiswa berisiko putus kuliah menjadi 66,55%.
+                  </li>
+                </ul>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -249,10 +253,9 @@ export default function PerbandinganPage({ metricsData, theme = 'light' }) {
                   </tbody>
                 </table>
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Memasukkan fitur Semester 2 memang menaikkan skor Macro-F1 karena nilai akhir sudah hampir terlihat,
-                tetapi tidak berguna untuk peringatan dini di awal kuliah. Karena itu model produksi SIPMA hanya memakai fitur hingga Semester 1.
-              </p>
+              <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 p-4 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+                <strong>Intinya:</strong> Nilai Semester 2 sengaja dibuang agar model murni menjadi <em>alarm dini</em> sejak Semester 1 (tidak mengintip hasil akhir).
+              </div>
             </CardContent>
           </Card>
         </div>

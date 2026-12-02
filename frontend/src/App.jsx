@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  PanelLeft,
   PlusCircle,
   ShieldCheck,
   X,
@@ -60,6 +61,7 @@ export default function App() {
   })
   const [activePage, setActivePage] = useState('mulai')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(true)
   const [meta, setMeta] = useState(null)
   const [metricsData, setMetricsData] = useState(null)
 
@@ -167,7 +169,7 @@ export default function App() {
                           : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800/80 hover:text-zinc-950 dark:hover:text-zinc-50'
                       }`}
                     >
-                      <Icon className="h-4 w-4 shrink-0" />
+                      <Icon className="h-4 w-4 shrink-0 stroke-[1.75]" />
                       <span className="truncate">{it.label}</span>
                     </button>
                   )
@@ -206,11 +208,13 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 flex transition-colors">
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:block w-64 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 sticky top-0 h-screen">
-        <SidebarBody />
-      </aside>
+    <div className="min-h-screen w-full bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 transition-colors">
+      {/* Desktop Fixed Sidebar */}
+      {sidebarOpen && (
+        <aside className="hidden md:block fixed inset-y-0 left-0 z-40 w-64 border-r border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-950">
+          <SidebarBody />
+        </aside>
+      )}
 
       {/* Mobile Drawer Sidebar */}
       {mobileMenuOpen && (
@@ -234,17 +238,25 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className={`min-h-screen flex flex-col transition-all ${sidebarOpen ? 'md:pl-64' : ''}`}>
         <header className="sticky top-0 z-30 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/90 backdrop-blur px-4 sm:px-6 lg:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
           <div className="mx-auto max-w-7xl flex items-start sm:items-center justify-between gap-3">
-            <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+            <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={() => setSidebarOpen((v) => !v)}
+                className="hidden md:inline-flex shrink-0 h-8 w-8 items-center justify-center rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                aria-label="Toggle sidebar"
+              >
+                <PanelLeft className="h-4 w-4 stroke-[1.75]" />
+              </button>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="inline-flex md:hidden shrink-0 mt-0.5 sm:mt-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                className="inline-flex md:hidden shrink-0 mt-0.5 sm:mt-0 h-8 w-8 items-center justify-center rounded-lg text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
                 aria-label="Buka menu"
               >
-                <Menu className="h-4 w-4" />
+                <Menu className="h-4 w-4 stroke-[1.75]" />
               </button>
               <div className="min-w-0">
                 <h1 className="text-base sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug">
