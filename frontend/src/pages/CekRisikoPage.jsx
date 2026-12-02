@@ -10,11 +10,12 @@ import {
   CardTitle,
   Input,
   Label,
+  OutcomeChart,
   ProgressBar,
   Select,
 } from '../components/ShadcnUI'
 
-export default function CekRisikoPage({ username, meta }) {
+export default function CekRisikoPage({ username, meta, theme = 'light' }) {
   const [form, setForm] = useState({})
   const [showAdvanced, setShowAdvanced] = useState(false)
   const [result, setResult] = useState(null)
@@ -224,7 +225,7 @@ export default function CekRisikoPage({ username, meta }) {
               </button>
 
               {showAdvanced && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg border border-zinc-200 bg-zinc-50/70 p-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 p-4">
                   <div>
                     <Label>Jenis Kelamin</Label>
                     <Select
@@ -286,14 +287,14 @@ export default function CekRisikoPage({ username, meta }) {
           </CardHeader>
           <CardContent className="space-y-4">
             {!result ? (
-              <div className="rounded-lg border border-dashed border-zinc-300 bg-zinc-50/70 p-6 text-center text-xs text-zinc-500">
+              <div className="rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/50 p-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
                 Pilih preset atau ubah profil di sebelah kiri lalu tekan <strong>Hitung Prediksi Lengkap</strong>.
               </div>
             ) : (
               <>
-                <div className="rounded-xl border border-zinc-200 p-4 space-y-1.5">
+                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 p-4 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-zinc-500">Kategori Risiko</span>
+                    <span className="text-xs text-zinc-500 dark:text-zinc-400">Kategori Risiko</span>
                     <Badge
                       variant={
                         result.risk.status === 'Aman'
@@ -306,9 +307,11 @@ export default function CekRisikoPage({ username, meta }) {
                       {result.risk.status}
                     </Badge>
                   </div>
-                  <p className="text-sm font-medium text-zinc-900">{result.risk.summary}</p>
-                  <p className="text-xs text-zinc-500">{result.risk.action}</p>
+                  <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{result.risk.summary}</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{result.risk.action}</p>
                 </div>
+
+                <OutcomeChart outcomes={result.outcomes} theme={theme} />
 
                 <div className="space-y-3">
                   {result.outcomes.map((o) => (
@@ -322,10 +325,10 @@ export default function CekRisikoPage({ username, meta }) {
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold text-zinc-900 mb-2">
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
                     5 Faktor Paling Berpengaruh
                   </p>
-                  <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-700">
+                  <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
                     {result.factors.map((f, idx) => (
                       <li key={idx}>{f}</li>
                     ))}

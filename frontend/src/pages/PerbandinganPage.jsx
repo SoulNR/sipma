@@ -1,6 +1,17 @@
 import React, { useState } from 'react'
 import { BarChart3, ShieldCheck, Layers, PieChart } from 'lucide-react'
 import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
+import {
   Badge,
   Card,
   CardContent,
@@ -12,13 +23,40 @@ import {
   TabsList,
 } from '../components/ShadcnUI'
 
-export default function PerbandinganPage({ metricsData }) {
+function ChartTooltip({ active, payload, label, suffix = '' }) {
+  if (!active || !payload || !payload.length) return null
+  return (
+    <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3 py-2 text-xs shadow-md">
+      <p className="font-semibold text-zinc-950 dark:text-zinc-50 mb-1">{label}</p>
+      {payload.map((entry, idx) => (
+        <div key={idx} className="flex items-center justify-between gap-4 text-zinc-600 dark:text-zinc-300">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
+            {entry.name}
+          </span>
+          <span className="font-semibold tabular-nums text-zinc-950 dark:text-zinc-50">
+            {entry.value}{suffix}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function PerbandinganPage({ metricsData, theme = 'light' }) {
   const [tab, setTab] = useState('models')
+  const isDark = theme === 'dark'
+
+  const axisStroke = isDark ? '#a1a1aa' : '#71717a'
+  const gridStroke = isDark ? '#27272a' : '#e4e4e7'
+  const barPrimary = isDark ? '#fafafa' : '#18181b'
+  const barSecondary = isDark ? '#71717a' : '#71717a'
+  const barTertiary = isDark ? '#3f3f46' : '#d4d4d8'
 
   if (!metricsData) {
     return (
       <Card>
-        <CardContent className="py-10 text-center text-sm text-zinc-500">
+        <CardContent className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
           Memuat data evaluasi model...
         </CardContent>
       </Card>
@@ -37,6 +75,27 @@ export default function PerbandinganPage({ metricsData }) {
   const ea = metrics?.error_analysis || {}
   const fnInfo = ea.false_negative_dropout_as_graduate || {}
 
+  const modelChartData = earlyNone.map((r) => ({
+    name: r.model_name.replace('Classifier', ''),
+    Akurasi: Number((Number(r.test_metrics?.accuracy || 0) * 100).toFixed(2)),
+    'Recall Dropout': Number((Number(r.test_metrics?.dropout_recall || 0) * 100).toFixed(2)),
+    'ROC-AUC': Number((Number(r.test_metrics?.roc_auc_ovr_macro || 0) * 100).toFixed(2)),
+  }))
+
+  const leakageChartData = earlyBal.map((eRec, idx) => {
+    const fRec = fullBal[idx]
+    return {
+      name: eRec.model_name.replace('Classifier', ''),
+      'Tanpa Sem 2': Number((Number(eRec.test_metrics?.accuracy || 0) * 100).toFixed(2)),
+      'Dengan Sem 2': Number((Number(fRec?.test_metrics?.accuracy || 0) * 100).toFixed(2)),
+    }
+  })
+
+  const permChartData = permTop.map((item) => ({
+    name: item.label_id.length > 26 ? `${item.label_id.slice(0, 24)}…` : item.label_id,
+    Skor: Number(item.importance_mean.toFixed(4)),
+  }))
+
   const tabs = [
     { id: 'models', label: 'Ringkasan 3 Model', icon: BarChart3 },
     { id: 'leakage', label: 'Uji Kebocoran Sem 2', icon: ShieldCheck },
@@ -52,15 +111,39 @@ export default function PerbandinganPage({ metricsData }) {
         <div className="space-y-5">
           <Card>
             <CardHeader>
-              <CardTitle>Perbandingan 3 Model Peringatan Dini & Efek class_weight</CardTitle>
+              <CardTitle>Grafik Performa 3 Model Peringatan Dini</CardTitle>
+              <CardDescription>
+                Perbandingan Test Accuracy, Recall Dropout, dan ROC-AUC (skala %) pada 885 data uji
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={modelChartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} />
+                    <XAxis dataKey="name" tick={{ fill: axisStroke, fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <YAxis domain={[50, 100]} tick={{ fill: axisStroke, fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <Tooltip content={<ChartTooltip suffix="%" />} />
+                    <Bar dataKey="Akurasi" fill={barPrimary} radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="Recall Dropout" fill={barSecondary} radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="ROC-AUC" fill={barTertiary} radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Tabel Lengkap 3 Model & Efek class_weight</CardTitle>
               <CardDescription>
                 Evaluasi StratifiedKFold(5) + RandomizedSearchCV pada 3.539 data latih dan 885 data uji
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="overflow-x-auto rounded-lg border border-zinc-200">
+              <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-zinc-50 text-zinc-600 border-b border-zinc-200">
+                  <thead className="bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800">
                     <tr>
                       <th className="px-3 py-2.5 font-medium">Model</th>
                       <th className="px-3 py-2.5 font-medium">class_weight</th>
@@ -71,18 +154,18 @@ export default function PerbandinganPage({ metricsData }) {
                       <th className="px-3 py-2.5 font-medium tabular-nums">ROC-AUC</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-100">
+                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {[...earlyNone, ...earlyBal].map((rec, i) => {
                       const tm = rec.test_metrics
                       const isBest =
                         rec.model_name === selectedModelName && rec.class_weight === 'none'
                       return (
-                        <tr key={i} className={isBest ? 'bg-zinc-50/90 font-medium' : ''}>
-                          <td className="px-3 py-2.5 text-zinc-950">
+                        <tr key={i} className={isBest ? 'bg-zinc-50/90 dark:bg-zinc-900/70 font-medium' : ''}>
+                          <td className="px-3 py-2.5 text-zinc-950 dark:text-zinc-50">
                             {rec.model_name}{' '}
                             {isBest && <Badge variant="default">Dipilih</Badge>}
                           </td>
-                          <td className="px-3 py-2.5 text-zinc-600">{rec.class_weight}</td>
+                          <td className="px-3 py-2.5 text-zinc-600 dark:text-zinc-400">{rec.class_weight}</td>
                           <td className="px-3 py-2.5 tabular-nums">{Number(rec.cv_macro_f1_mean || 0).toFixed(4)}</td>
                           <td className="px-3 py-2.5 tabular-nums">{(Number(tm.accuracy || 0) * 100).toFixed(2)}%</td>
                           <td className="px-3 py-2.5 tabular-nums">{Number(tm.macro_f1 || 0).toFixed(4)}</td>
@@ -94,11 +177,11 @@ export default function PerbandinganPage({ metricsData }) {
                   </tbody>
                 </table>
               </div>
-              <p className="text-sm text-zinc-600 leading-relaxed">
-                Mengaktifkan <code className="rounded bg-zinc-100 px-1 py-0.5 text-xs">class_weight=&apos;balanced&apos;</code>{' '}
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Mengaktifkan <code className="rounded bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 text-xs">class_weight=&apos;balanced&apos;</code>{' '}
                 menaikkan tebakan kelas minoritas Enrolled (dari 33,96% ke 59,12% pada Logistic Regression), tetapi menurunkan
                 Recall Dropout dari 73,59% menjadi 66,55%. Karena melewatkan mahasiswa Dropout paling berbahaya,{' '}
-                <strong>Logistic Regression (class_weight=none, C=10.0, solver=lbfgs)</strong> dipilih: Accuracy tertinggi
+                <strong className="text-zinc-950 dark:text-zinc-50">Logistic Regression (class_weight=none, C=10.0, solver=lbfgs)</strong> dipilih: Accuracy tertinggi
                 (74,35%), Recall Dropout tertinggi (73,59%), dan Dropout ROC-AUC 0,9004.
               </p>
             </CardContent>
@@ -107,47 +190,72 @@ export default function PerbandinganPage({ metricsData }) {
       )}
 
       {tab === 'leakage' && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Dampak Kebocoran Data: Tanpa vs Dengan Fitur Semester 2</CardTitle>
-            <CardDescription>
-              Membandingkan model peringatan dini (Semester 1 saja) vs model yang membocorkan nilai Semester 2
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            <div className="overflow-x-auto rounded-lg border border-zinc-200">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-zinc-50 text-zinc-600 border-b border-zinc-200">
-                  <tr>
-                    <th className="px-3 py-2.5 font-medium">Model</th>
-                    <th className="px-3 py-2.5 font-medium tabular-nums">Macro-F1 Tanpa Sem 2</th>
-                    <th className="px-3 py-2.5 font-medium tabular-nums">Macro-F1 Dengan Sem 2</th>
-                    <th className="px-3 py-2.5 font-medium tabular-nums">Accuracy Tanpa Sem 2</th>
-                    <th className="px-3 py-2.5 font-medium tabular-nums">Accuracy Dengan Sem 2</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-100">
-                  {earlyBal.map((eRec, idx) => {
-                    const fRec = fullBal[idx]
-                    return (
-                      <tr key={eRec.model_name}>
-                        <td className="px-3 py-2.5 font-medium text-zinc-950">{eRec.model_name}</td>
-                        <td className="px-3 py-2.5 tabular-nums">{eRec.test_metrics.macro_f1.toFixed(4)}</td>
-                        <td className="px-3 py-2.5 tabular-nums">{fRec.test_metrics.macro_f1.toFixed(4)}</td>
-                        <td className="px-3 py-2.5 tabular-nums">{(eRec.test_metrics.accuracy * 100).toFixed(2)}%</td>
-                        <td className="px-3 py-2.5 tabular-nums">{(fRec.test_metrics.accuracy * 100).toFixed(2)}%</td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-sm text-zinc-600 leading-relaxed">
-              Memasukkan fitur Semester 2 memang menaikkan skor Macro-F1 karena nilai akhir sudah hampir terlihat,
-              tetapi tidak berguna untuk peringatan dini di awal kuliah. Karena itu model produksi SIPMA hanya memakai fitur hingga Semester 1.
-            </p>
-          </CardContent>
-        </Card>
+        <div className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle>Dampak Kebocoran Data: Tanpa vs Dengan Fitur Semester 2</CardTitle>
+              <CardDescription>
+                Membandingkan model peringatan dini (Semester 1 saja) vs model yang membocorkan nilai Semester 2
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-5">
+              <div className="h-60 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={leakageChartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="fillSem2" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor={barSecondary} stopOpacity={0.35} />
+                        <stop offset="95%" stopColor={barSecondary} stopOpacity={0.02} />
+                      </linearGradient>
+                      <linearGradient id="fillSem1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor={barPrimary} stopOpacity={0.4} />
+                        <stop offset="95%" stopColor={barPrimary} stopOpacity={0.02} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} />
+                    <XAxis dataKey="name" tick={{ fill: axisStroke, fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <YAxis domain={[60, 90]} tick={{ fill: axisStroke, fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <Tooltip content={<ChartTooltip suffix="%" />} />
+                    <Area type="monotone" dataKey="Dengan Sem 2" stroke={barSecondary} fill="url(#fillSem2)" strokeWidth={2} />
+                    <Area type="monotone" dataKey="Tanpa Sem 2" stroke={barPrimary} fill="url(#fillSem1)" strokeWidth={2.5} />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800">
+                    <tr>
+                      <th className="px-3 py-2.5 font-medium">Model</th>
+                      <th className="px-3 py-2.5 font-medium tabular-nums">Macro-F1 Tanpa Sem 2</th>
+                      <th className="px-3 py-2.5 font-medium tabular-nums">Macro-F1 Dengan Sem 2</th>
+                      <th className="px-3 py-2.5 font-medium tabular-nums">Accuracy Tanpa Sem 2</th>
+                      <th className="px-3 py-2.5 font-medium tabular-nums">Accuracy Dengan Sem 2</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                    {earlyBal.map((eRec, idx) => {
+                      const fRec = fullBal[idx]
+                      return (
+                        <tr key={eRec.model_name}>
+                          <td className="px-3 py-2.5 font-medium text-zinc-950 dark:text-zinc-50">{eRec.model_name}</td>
+                          <td className="px-3 py-2.5 tabular-nums">{eRec.test_metrics.macro_f1.toFixed(4)}</td>
+                          <td className="px-3 py-2.5 tabular-nums">{fRec.test_metrics.macro_f1.toFixed(4)}</td>
+                          <td className="px-3 py-2.5 tabular-nums">{(eRec.test_metrics.accuracy * 100).toFixed(2)}%</td>
+                          <td className="px-3 py-2.5 tabular-nums">{(fRec.test_metrics.accuracy * 100).toFixed(2)}%</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Memasukkan fitur Semester 2 memang menaikkan skor Macro-F1 karena nilai akhir sudah hampir terlihat,
+                tetapi tidak berguna untuk peringatan dini di awal kuliah. Karena itu model produksi SIPMA hanya memakai fitur hingga Semester 1.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
       )}
 
       {tab === 'eval' && (
@@ -161,7 +269,7 @@ export default function PerbandinganPage({ metricsData }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-center text-xs sm:text-sm border-collapse">
                   <thead>
-                    <tr className="text-zinc-500">
+                    <tr className="text-zinc-500 dark:text-zinc-400">
                       <th className="p-2 text-left">Asli \ Prediksi</th>
                       <th className="p-2">Dropout</th>
                       <th className="p-2">Enrolled</th>
@@ -170,8 +278,8 @@ export default function PerbandinganPage({ metricsData }) {
                   </thead>
                   <tbody>
                     {['Dropout', 'Enrolled', 'Graduate'].map((lbl, rIdx) => (
-                      <tr key={lbl} className="border-t border-zinc-100">
-                        <td className="p-2.5 text-left font-medium text-zinc-900">{lbl}</td>
+                      <tr key={lbl} className="border-t border-zinc-100 dark:border-zinc-800">
+                        <td className="p-2.5 text-left font-medium text-zinc-900 dark:text-zinc-100">{lbl}</td>
                         {cm[rIdx].map((val, cIdx) => {
                           const isDiag = rIdx === cIdx
                           return (
@@ -179,8 +287,8 @@ export default function PerbandinganPage({ metricsData }) {
                               <div
                                 className={`rounded-lg py-2.5 font-semibold tabular-nums ${
                                   isDiag
-                                    ? 'bg-zinc-900 text-white'
-                                    : 'bg-zinc-100 text-zinc-700'
+                                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                                    : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                                 }`}
                               >
                                 {val}
@@ -193,7 +301,7 @@ export default function PerbandinganPage({ metricsData }) {
                   </tbody>
                 </table>
               </div>
-              <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-xs text-zinc-700 space-y-1">
+              <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-3 text-xs text-zinc-700 dark:text-zinc-300 space-y-1">
                 <p><strong>Ringkasan Error Analysis (Error Rate Uji: {(Number(ea.overall_error_rate || 0) * 100).toFixed(2)}%):</strong></p>
                 <p>
                   Dropout asli tertebak Graduate (False Negative): <strong>{fnInfo.count ?? 0}</strong> kasus
@@ -211,22 +319,18 @@ export default function PerbandinganPage({ metricsData }) {
               <CardTitle>Top 10 Permutation Importance</CardTitle>
               <CardDescription>Kontribusi fitur terhadap akurasi Macro-F1 pada data uji</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              {permTop.map((item) => {
-                const maxImp = permTop[0]?.importance_mean || 0.1
-                const pct = Math.max(4, (item.importance_mean / maxImp) * 100)
-                return (
-                  <div key={item.feature} className="space-y-1">
-                    <div className="flex justify-between text-xs">
-                      <span className="font-medium text-zinc-800 truncate pr-2">{item.label_id}</span>
-                      <span className="text-zinc-500 tabular-nums shrink-0">{item.importance_mean.toFixed(4)}</span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-zinc-100 overflow-hidden">
-                      <div className="h-full rounded-full bg-zinc-900" style={{ width: `${pct}%` }} />
-                    </div>
-                  </div>
-                )
-              })}
+            <CardContent>
+              <div className="h-80 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={permChartData} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 4 }}>
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke={gridStroke} />
+                    <XAxis type="number" tick={{ fill: axisStroke, fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <YAxis type="category" dataKey="name" width={150} tick={{ fill: axisStroke, fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <Tooltip content={<ChartTooltip />} />
+                    <Bar dataKey="Skor" fill={barPrimary} radius={[0, 6, 6, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -261,6 +365,17 @@ export default function PerbandinganPage({ metricsData }) {
               <CardDescription>Proporsi 3 status akademik pada dataset UCI #697</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              <div className="h-52 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={(eda?.target_counts || []).map((t) => ({ name: t.name, Jumlah: t.count }))} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} />
+                    <XAxis dataKey="name" tick={{ fill: axisStroke, fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: axisStroke, fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <Tooltip content={<ChartTooltip suffix=" mhs" />} />
+                    <Bar dataKey="Jumlah" fill={barPrimary} radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
               {(eda?.target_counts || []).map((t) => (
                 <ProgressBar
                   key={t.name}

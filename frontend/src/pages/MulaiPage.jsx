@@ -23,6 +23,7 @@ import {
   Input,
   KpiCard,
   Label,
+  OutcomeChart,
   ProgressBar,
   Select,
   TabsList,
@@ -50,7 +51,7 @@ async function downloadExport(endpoint, rows, filename) {
   URL.revokeObjectURL(url)
 }
 
-export default function MulaiPage({ username, role = 'tamu', meta }) {
+export default function MulaiPage({ username, role = 'tamu', meta, theme = 'light' }) {
   const [subTab, setSubTab] = useState('manual')
 
   // Simulasi Manual state
@@ -312,14 +313,16 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
             </CardHeader>
             <CardContent className="space-y-5">
               {!manualResult ? (
-                <div className="rounded-lg border border-dashed border-zinc-300 bg-zinc-50/70 p-6 text-center space-y-1.5">
-                  <p className="text-sm font-semibold text-zinc-900">Belum ada data yang diproses</p>
-                  <p className="text-xs text-zinc-500">
+                <div className="rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/50 p-6 text-center space-y-1.5">
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Belum ada data yang diproses</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Isi Data Mahasiswa di sebelah kiri lalu tekan tombol Lihat Hasil Prediksi.
                   </p>
                 </div>
               ) : (
                 <>
+                  <OutcomeChart outcomes={manualResult.outcomes} theme={theme} />
+
                   <div className="space-y-3.5">
                     {manualResult.outcomes.map((o) => (
                       <ProgressBar
@@ -331,10 +334,10 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                     ))}
                   </div>
 
-                  <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 p-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs text-zinc-500">Status Peluang Tertinggi</p>
-                      <p className="text-xl font-bold text-zinc-950 tabular-nums">
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400">Status Peluang Tertinggi</p>
+                      <p className="text-xl font-bold text-zinc-950 dark:text-zinc-50 tabular-nums">
                         {manualResult.top_outcome.label} — {manualResult.top_outcome.pct.toFixed(1)}%
                       </p>
                     </div>
@@ -342,10 +345,10 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                   </div>
 
                   <div>
-                    <p className="text-sm font-semibold text-zinc-900 mb-2">
+                    <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
                       Faktor yang Paling Berpengaruh
                     </p>
-                    <ol className="list-decimal pl-5 space-y-1.5 text-sm text-zinc-700">
+                    <ol className="list-decimal pl-5 space-y-1.5 text-sm text-zinc-700 dark:text-zinc-300">
                       {manualResult.factors.slice(0, 3).map((f, idx) => (
                         <li key={idx}>{f}</li>
                       ))}
@@ -353,7 +356,7 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                   </div>
                 </>
               )}
-              <p className="text-xs text-zinc-500 leading-relaxed pt-1 border-t border-zinc-100">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed pt-1 border-t border-zinc-100 dark:border-zinc-800">
                 Catatan skala: Nilai memakai skala dataset UCI 0–20. Untuk simulasi lengkap 10 faktor utama dan 20 fitur lanjutan, buka menu <strong>Cek Risiko</strong> di sidebar.
               </p>
             </CardContent>
@@ -439,9 +442,9 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="overflow-x-auto rounded-lg border border-zinc-200">
+                <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
                   <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-zinc-50 text-zinc-600 border-b border-zinc-200">
+                    <thead className="bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800">
                       <tr>
                         <th className="px-3 py-2.5 font-medium">Mahasiswa</th>
                         <th className="px-3 py-2.5 font-medium tabular-nums">Nilai Sem 1</th>
@@ -453,17 +456,17 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                         <th className="px-3 py-2.5 font-medium">Faktor Dominan</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-100">
+                    <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                       {batchData.rows.map((r, i) => (
-                        <tr key={i} className="hover:bg-zinc-50/70">
-                          <td className="px-3 py-2.5 font-medium text-zinc-950">{r.student_label}</td>
+                        <tr key={i} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50">
+                          <td className="px-3 py-2.5 font-medium text-zinc-950 dark:text-zinc-50">{r.student_label}</td>
                           <td className="px-3 py-2.5 tabular-nums">{r.cleaned.sem1_grade.toFixed(2)}</td>
                           <td className="px-3 py-2.5 tabular-nums">{r.cleaned.sem1_approved}</td>
                           <td className="px-3 py-2.5">{r.cleaned.tuition_ok === 1 ? 'Lancar' : 'Menunggak'}</td>
                           <td className="px-3 py-2.5 tabular-nums">{r.probabilities.dropout.toFixed(1)}%</td>
                           <td className="px-3 py-2.5 tabular-nums">{r.probabilities.graduate.toFixed(1)}%</td>
                           <td className="px-3 py-2.5"><RiskBadge status={r.risk.status} /></td>
-                          <td className="px-3 py-2.5 text-zinc-600 max-w-xs truncate">{r.factors[0]}</td>
+                          <td className="px-3 py-2.5 text-zinc-600 dark:text-zinc-400 max-w-xs truncate">{r.factors[0]}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -495,14 +498,14 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                   <>
                     <a
                       href="/api/export/database/excel?role=tim"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-900 hover:bg-zinc-100"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                     >
                       <FileSpreadsheet className="h-3.5 w-3.5" />
                       Unduh DB (.xlsx)
                     </a>
                     <a
                       href="/api/export/database/sqlite?role=tim"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 text-xs font-medium text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Unduh SQLite (.db)
@@ -526,9 +529,9 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                 Belum ada riwayat prediksi tersimpan.
               </p>
             ) : (
-              <div className="overflow-x-auto rounded-lg border border-zinc-200">
+              <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-zinc-50 text-zinc-600 border-b border-zinc-200">
+                  <thead className="bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800">
                     <tr>
                       <th className="px-3 py-2.5 font-medium">Waktu</th>
                       <th className="px-3 py-2.5 font-medium">Penguji</th>
@@ -545,13 +548,13 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                       <th className="px-3 py-2.5 font-medium">Faktor Dominan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-100">
+                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {historyItems.map((h) => (
-                      <tr key={h.id} className="hover:bg-zinc-50/70">
-                        <td className="px-3 py-2.5 text-zinc-500 whitespace-nowrap tabular-nums">{h.created_at}</td>
-                        <td className="px-3 py-2.5 text-zinc-700">{h.username}</td>
-                        <td className="px-3 py-2.5 font-medium text-zinc-950">{h.student_label}</td>
-                        <td className="px-3 py-2.5 text-zinc-600">{h.source}</td>
+                      <tr key={h.id} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50">
+                        <td className="px-3 py-2.5 text-zinc-500 dark:text-zinc-400 whitespace-nowrap tabular-nums">{h.created_at}</td>
+                        <td className="px-3 py-2.5 text-zinc-700 dark:text-zinc-300">{h.username}</td>
+                        <td className="px-3 py-2.5 font-medium text-zinc-950 dark:text-zinc-50">{h.student_label}</td>
+                        <td className="px-3 py-2.5 text-zinc-600 dark:text-zinc-400">{h.source}</td>
                         <td className="px-3 py-2.5 tabular-nums">{Number(h.sem1_grade).toFixed(2)}</td>
                         <td className="px-3 py-2.5 tabular-nums">{h.sem1_approved}</td>
                         <td className="px-3 py-2.5">{h.tuition_ok === 1 ? 'Lancar' : 'Menunggak'}</td>
@@ -560,7 +563,7 @@ export default function MulaiPage({ username, role = 'tamu', meta }) {
                         <td className="px-3 py-2.5 tabular-nums">{Number(h.p_dropout).toFixed(1)}%</td>
                         <td className="px-3 py-2.5 tabular-nums">{Number(h.p_graduate).toFixed(1)}%</td>
                         <td className="px-3 py-2.5"><RiskBadge status={h.risk_status} /></td>
-                        <td className="px-3 py-2.5 text-zinc-600 max-w-xs truncate">{h.top_factor}</td>
+                        <td className="px-3 py-2.5 text-zinc-600 dark:text-zinc-400 max-w-xs truncate">{h.top_factor}</td>
                       </tr>
                     ))}
                   </tbody>

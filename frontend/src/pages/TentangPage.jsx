@@ -41,7 +41,7 @@ export default function TentangPage() {
             Instituto Politécnico de Portalegre, Portugal
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4 text-sm text-zinc-700 leading-relaxed">
+        <CardContent className="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
           <p>
             Dataset berasal dari UCI Machine Learning Repository (ID 697:{' '}
             <em>Predict Students&apos; Dropout and Academic Success</em>, DOI: 10.24432/C5MC89)
@@ -49,8 +49,8 @@ export default function TentangPage() {
             Data dikumpulkan oleh Valentim Realinho, Mónica Vieira Martins, Jorge Machado,
             dan Luís Baptista (4.424 baris, 36 fitur).
           </p>
-          <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-amber-900 text-xs leading-relaxed">
-            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
+          <div className="flex items-start gap-3 rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50/70 dark:bg-amber-950/40 p-3.5 text-amber-900 dark:text-amber-200 text-xs leading-relaxed">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
             <div>
               <p className="font-semibold mb-0.5">Bukan Data Kampus Lokal</p>
               <p>
@@ -65,12 +65,12 @@ export default function TentangPage() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <ShieldAlert className="h-4 w-4 text-zinc-700" />
+            <ShieldAlert className="h-4 w-4 text-zinc-700 dark:text-zinc-300" />
             <CardTitle>Etika Penggunaan & Batasan Model</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
-          <ol className="list-decimal pl-5 space-y-2.5 text-sm text-zinc-700 leading-relaxed">
+          <ol className="list-decimal pl-5 space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
             <li>
               <strong>Hanya alat bantu belajar dan simulasi akademik:</strong> SIPMA tidak boleh
               digunakan untuk menilai, memberi sanksi, atau menentukan nasib mahasiswa sungguhan.
