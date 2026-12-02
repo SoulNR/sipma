@@ -4,6 +4,7 @@
 
 @theme {
   --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
 }
 
 @layer base {
@@ -20,6 +21,10 @@
     background-color: #09090b;
     color: #fafafa;
   }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
 }
 
 .tabular-nums {

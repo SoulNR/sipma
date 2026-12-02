@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  PlusCircle,
   ShieldCheck,
   X,
 } from 'lucide-react'
@@ -63,7 +64,10 @@ export default function App() {
   const [metricsData, setMetricsData] = useState(null)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
+    const isDark = theme === 'dark'
+    document.documentElement.classList.toggle('dark', isDark)
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#09090b' : '#ffffff')
     try {
       localStorage.setItem('sipma_theme', theme)
     } catch {}
@@ -130,6 +134,17 @@ export default function App() {
           </div>
 
           <div className="border-t border-zinc-200 dark:border-zinc-800 pt-4 space-y-5">
+            <button
+              type="button"
+              onClick={() => {
+                setActivePage('mulai')
+                onNavigate?.()
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-3 py-2 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer shadow-xs"
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              <span>Simulasi Baru</span>
+            </button>
             {groups.map((grp) => (
               <div key={grp} className="space-y-1">
                 <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -220,7 +235,7 @@ export default function App() {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/90 backdrop-blur px-4 sm:px-6 lg:px-8 py-3">
+        <header className="sticky top-0 z-30 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/90 backdrop-blur px-4 sm:px-6 lg:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
           <div className="mx-auto max-w-7xl flex items-start sm:items-center justify-between gap-3">
             <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
               <button
@@ -251,7 +266,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto max-w-7xl">
             {activePage === 'mulai' && <MulaiPage username={authUser} role={authRole} meta={meta} theme={theme} />}
             {activePage === 'risiko' && <CekRisikoPage username={authUser} meta={meta} theme={theme} />}

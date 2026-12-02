@@ -1,8 +1,8 @@
 import React from 'react'
 import { Moon, Sun } from 'lucide-react'
 import {
-  Bar,
-  BarChart,
+  Area,
+  AreaChart,
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
@@ -28,7 +28,7 @@ export function ThemeToggle({ theme, onToggle, className = '' }) {
 export function Card({ className = '', children }) {
   return (
     <div
-      className={`rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 text-zinc-950 dark:text-zinc-50 shadow-xs transition-colors ${className}`}
+      className={`rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 text-zinc-950 dark:text-zinc-50 shadow-xs transition-colors ${className}`}
     >
       {children}
     </div>
@@ -139,17 +139,17 @@ export function Label({ className = '', children }) {
 
 export function KpiCard({ label, pill, value, footer, icon: Icon }) {
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-b from-white to-zinc-50/70 dark:from-zinc-900 dark:to-zinc-950 p-4 shadow-xs transition-colors">
+    <div className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-gradient-to-b from-white to-zinc-50/70 dark:from-zinc-900/90 dark:to-zinc-950 p-5 shadow-xs transition-colors">
       <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 leading-snug">{label}</span>
         {pill && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2 py-0.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-200 shrink-0">
+          <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 py-0.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-200 shrink-0">
             {Icon && <Icon className="h-3 w-3 text-zinc-500 dark:text-zinc-400" />}
             {pill}
           </span>
         )}
       </div>
-      <div className="my-2.5 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 tabular-nums">
+      <div className="my-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 tabular-nums">
         {value}
       </div>
       <div className="text-xs text-zinc-500 dark:text-zinc-400">{footer}</div>
@@ -177,7 +177,7 @@ export function ProgressBar({ label, value, highlight = false }) {
 
 export function TabsList({ tabs, active, onChange }) {
   return (
-    <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-transparent dark:border-zinc-800 p-1">
+    <div className="flex w-full sm:w-auto sm:inline-flex items-center gap-1 overflow-x-auto flex-nowrap rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-transparent dark:border-zinc-800 p-1">
       {tabs.map((tab) => {
         const isActive = active === tab.id
         return (
@@ -185,7 +185,7 @@ export function TabsList({ tabs, active, onChange }) {
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer ${
               isActive
                 ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
@@ -202,15 +202,29 @@ export function TabsList({ tabs, active, onChange }) {
 
 export function OutcomeChart({ outcomes = [], theme = 'light' }) {
   const isDark = theme === 'dark'
+  const baseline = { Dropout: 32.1, Enrolled: 17.9, Graduate: 49.9 }
   const data = outcomes.map((o) => ({
     name: o.label,
-    Peluang: Number(Number(o.pct || 0).toFixed(1)),
+    Prediksi: Number(Number(o.pct || 0).toFixed(1)),
+    'Rata-rata UCI': baseline[o.key] ?? 33.3,
   }))
+  const strokeMain = isDark ? '#fafafa' : '#18181b'
+  const strokeRef = isDark ? '#71717a' : '#a1a1aa'
 
   return (
-    <div className="h-44 w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-950/60 p-3">
+    <div className="h-48 w-full rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-950/60 p-3">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 6, right: 8, left: -18, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
+          <defs>
+            <linearGradient id="sipmaGradMain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={strokeMain} stopOpacity={0.32} />
+              <stop offset="95%" stopColor={strokeMain} stopOpacity={0.02} />
+            </linearGradient>
+            <linearGradient id="sipmaGradRef" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={strokeRef} stopOpacity={0.22} />
+              <stop offset="95%" stopColor={strokeRef} stopOpacity={0.01} />
+            </linearGradient>
+          </defs>
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? '#27272a' : '#e4e4e7'} />
           <XAxis
             dataKey="name"
@@ -225,18 +239,30 @@ export function OutcomeChart({ outcomes = [], theme = 'light' }) {
             tickLine={false}
           />
           <Tooltip
-            cursor={{ fill: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }}
             contentStyle={{
               backgroundColor: isDark ? '#09090b' : '#ffffff',
               borderColor: isDark ? '#27272a' : '#e4e4e7',
-              borderRadius: '8px',
+              borderRadius: '10px',
               fontSize: '12px',
               color: isDark ? '#fafafa' : '#09090b',
             }}
-            formatter={(val) => [`${val}%`, 'Peluang']}
+            formatter={(val, name) => [`${val}%`, name]}
           />
-          <Bar dataKey="Peluang" fill={isDark ? '#fafafa' : '#18181b'} radius={[6, 6, 0, 0]} />
-        </BarChart>
+          <Area
+            type="monotone"
+            dataKey="Rata-rata UCI"
+            stroke={strokeRef}
+            strokeWidth={1.5}
+            fill="url(#sipmaGradRef)"
+          />
+          <Area
+            type="monotone"
+            dataKey="Prediksi"
+            stroke={strokeMain}
+            strokeWidth={2.5}
+            fill="url(#sipmaGradMain)"
+          />
+        </AreaChart>
       </ResponsiveContainer>
     </div>
   )
