@@ -7,9 +7,12 @@ import {
   BarChart,
   CartesianGrid,
   ResponsiveContainer,
+  Scatter,
+  ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
+  ZAxis,
 } from 'recharts'
 import {
   Badge,
@@ -45,6 +48,8 @@ function ChartTooltip({ active, payload, label, suffix = '' }) {
 
 export default function PerbandinganPage({ metricsData, theme = 'light' }) {
   const [tab, setTab] = useState('models')
+  const [scatterFilter, setScatterFilter] = useState('Semua')
+  const [selectedPoint, setSelectedPoint] = useState(null)
   const isDark = theme === 'dark'
 
   const axisStroke = isDark ? '#a1a1aa' : '#71717a'
@@ -387,6 +392,130 @@ export default function PerbandinganPage({ metricsData, theme = 'light' }) {
                   highlight={t.name === 'Graduate'}
                 />
               ))}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <CardTitle>Scatter Plot Sebaran Mahasiswa (Nilai vs Matkul Lulus Sem 1)</CardTitle>
+                  <CardDescription>
+                    Arahkan kursor atau tekan titik mana saja untuk melihat detail profil mahasiswa (sampel 240 data UCI #697)
+                  </CardDescription>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {['Semua', 'Graduate', 'Dropout', 'Enrolled'].map((cls) => (
+                    <button
+                      key={cls}
+                      type="button"
+                      onClick={() => setScatterFilter(cls)}
+                      className={`rounded-full px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer ${
+                        scatterFilter === cls
+                          ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100'
+                          : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                      }`}
+                    >
+                      {cls}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="h-72 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ScatterChart margin={{ top: 10, right: 16, left: -10, bottom: 8 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
+                    <XAxis
+                      type="number"
+                      dataKey="x"
+                      name="Matkul Lulus Sem 1"
+                      tick={{ fill: axisStroke, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      type="number"
+                      dataKey="y"
+                      name="Nilai Sem 1"
+                      domain={[0, 20]}
+                      tick={{ fill: axisStroke, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <ZAxis range={[45, 45]} />
+                    <Tooltip
+                      cursor={{ strokeDasharray: '3 3' }}
+                      content={({ active, payload }) => {
+                        if (!active || !payload || !payload.length) return null
+                        const d = payload[0].payload
+                        return (
+                          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3 py-2 text-xs shadow-md space-y-0.5">
+                            <p className="font-semibold text-zinc-950 dark:text-zinc-50">
+                              Mahasiswa #{d.id} • {d.target}
+                            </p>
+                            <p className="text-zinc-600 dark:text-zinc-300">Nilai Sem 1: <strong>{d.y}</strong> / 20</p>
+                            <p className="text-zinc-600 dark:text-zinc-300">Matkul Lulus: <strong>{d.x}</strong></p>
+                            <p className="text-zinc-500 dark:text-zinc-400">Usia: {d.age} • UKT: {d.tuition_ok ? 'Lancar' : 'Menunggak'}</p>
+                          </div>
+                        )
+                      }}
+                    />
+                    {(scatterFilter === 'Semua' || scatterFilter === 'Graduate') && (
+                      <Scatter
+                        name="Graduate (Lulus)"
+                        data={(eda?.scatter_sample || []).filter((p) => p.target === 'Graduate')}
+                        fill="#10b981"
+                        fillOpacity={0.78}
+                        onClick={(pt) => setSelectedPoint(pt?.payload || pt)}
+                        className="cursor-pointer"
+                      />
+                    )}
+                    {(scatterFilter === 'Semua' || scatterFilter === 'Dropout') && (
+                      <Scatter
+                        name="Dropout (Putus Kuliah)"
+                        data={(eda?.scatter_sample || []).filter((p) => p.target === 'Dropout')}
+                        fill="#ef4444"
+                        fillOpacity={0.78}
+                        onClick={(pt) => setSelectedPoint(pt?.payload || pt)}
+                        className="cursor-pointer"
+                      />
+                    )}
+                    {(scatterFilter === 'Semua' || scatterFilter === 'Enrolled') && (
+                      <Scatter
+                        name="Enrolled (Masih Kuliah)"
+                        data={(eda?.scatter_sample || []).filter((p) => p.target === 'Enrolled')}
+                        fill="#f59e0b"
+                        fillOpacity={0.78}
+                        onClick={(pt) => setSelectedPoint(pt?.payload || pt)}
+                        className="cursor-pointer"
+                      />
+                    )}
+                  </ScatterChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 px-4 py-3 text-xs">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Graduate (Lulus)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
+                    <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> Dropout (Putus Kuliah)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Enrolled (Masih Kuliah)
+                  </span>
+                </div>
+                {selectedPoint ? (
+                  <div className="font-medium text-zinc-950 dark:text-zinc-50">
+                    Terpilih: <strong>#{selectedPoint.id} ({selectedPoint.target})</strong> — Nilai {selectedPoint.y}/20, Lulus {selectedPoint.x} matkul, Usia {selectedPoint.age}, UKT {selectedPoint.tuition_ok ? 'Lancar' : 'Menunggak'}, Beasiswa {selectedPoint.scholarship ? 'Ya' : 'Tidak'}
+                  </div>
+                ) : (
+                  <span className="text-zinc-500 dark:text-zinc-400">Klik titik mana saja untuk mengunci detail mahasiswa</span>
+                )}
+              </div>
             </CardContent>
           </Card>
         </div>

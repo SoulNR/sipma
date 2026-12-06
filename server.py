@@ -549,6 +549,23 @@ def api_metrics() -> dict[str, Any]:
     if DATA_PATH.exists():
         df = load_dataset(DATA_PATH)
         vc = df["Target"].value_counts().to_dict()
+        scatter_sample = []
+        for target_name in ("Graduate", "Dropout", "Enrolled"):
+            sub = df[df["Target"] == target_name]
+            if len(sub) > 80:
+                sub = sub.sample(n=80, random_state=42)
+            for idx_row, row in sub.iterrows():
+                scatter_sample.append(
+                    {
+                        "id": int(idx_row) + 1,
+                        "target": target_name,
+                        "x": int(row["Curricular units 1st sem (approved)"]),
+                        "y": round(float(row["Curricular units 1st sem (grade)"]), 2),
+                        "age": int(row["Age at enrollment"]),
+                        "tuition_ok": int(row["Tuition fees up to date"]),
+                        "scholarship": int(row["Scholarship holder"]),
+                    }
+                )
         eda_summary = {
             "total_rows": int(len(df)),
             "total_cols": int(df.shape[1]),
@@ -556,6 +573,7 @@ def api_metrics() -> dict[str, Any]:
                 {"name": k, "count": int(vc.get(k, 0)), "pct": round(vc.get(k, 0) / len(df) * 100, 1)}
                 for k in ("Graduate", "Dropout", "Enrolled")
             ],
+            "scatter_sample": scatter_sample,
         }
     return {"metrics": metrics, "eda": eda_summary}
 
