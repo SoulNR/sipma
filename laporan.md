@@ -2,7 +2,7 @@
 
 **Judul:** Prediksi Risiko Putus Kuliah dan Keberhasilan Akademik Mahasiswa Menggunakan Machine Learning  
 **Nama Sistem:** SIPMA — *Sistem Peringatan Dini Risiko Putus Kuliah*  
-**Lingkungan Teruji:** Python 3.14.4, scikit-learn 1.9.1, Streamlit 1.67.0 (CPU-only)
+**Lingkungan Teruji:** Python 3.14.4, scikit-learn 1.9.1, Streamlit 1.67.0, FastAPI 0.165.0 (CPU-only)
 
 ---
 
@@ -87,7 +87,7 @@ Seluruh transformasi dimasukkan ke dalam `sklearn.pipeline.Pipeline` dengan `Col
 **Parameter terbaik model terpilih (`Logistic Regression`, `class_weight=none`):** `{'solver': 'lbfgs', 'C': 10.0}`.
 
 **Analisis Efek `class_weight='balanced'`:**  
-Karena kelas `Enrolled` paling kecil (`17,95%`), pemberian `class_weight='balanced'` menaikkan *Recall Enrolled* secara drastis (mis. Logistic Regression dari `33,96%` menjadi `59,12%`), sehingga *Macro-F1* naik tipis (`0,6631` -> `0,6704`). Namun efek sampingnya, kasus `Dropout` perbatasan ikut tertarik ke kelas `Enrolled` sehingga **Recall Dropout justru turun** pada seluruh model (`73,59%` -> `66,55%` pada Logistic Regression).
+Karena kelas `Enrolled` paling kecil (`17,95%`), pemberian `class_weight='balanced'` menaikkan *Recall Enrolled* secara drastis (mis. Logistic Regression dari `33,96%` menjadi `59,12%`), sehingga *Macro-F1* naik tipis (`0,6631` -> `0,6704`). Namun efek sampingnya, kasus `Dropout` perbatasan ikut tertarik ke kelas `Enrolled` sehingga **Recall Dropout justru turun** pada seluruh model (`73,59%` -> `66,55%` pada Logistic Regression). Pendekatan pembobotan kelas dipilih alih-alih `SMOTE` agar seluruh 3 kelas tetap dilatih pada distribusi observasi asli tanpa sampel sintetis; sedangkan pada tugas multikelas ini evaluasi memakai *Macro-F1*, *Recall* per kelas, dan *ROC-AUC OvR* sebagai padanan *PR-AUC* pada klasifikasi biner berisiko.
 
 ---
 
@@ -128,9 +128,17 @@ Lima fitur teratas yang paling menurunkan *Macro-F1* saat diacak nilainya:
 ---
 
 ## 6. Deployment Aplikasi Web "SIPMA"
-Aplikasi dibangun dengan **Streamlit** (`app.py`) dengan desain minimalis terang (latar putih, font Inter, satu warna aksen biru `#0071E3`, responsif di layar `390px` dan `1440px`, tanpa login/cloud/emoji). Formulir `Cek Risiko` hanya menampilkan **10 fitur terpenting** dalam skala asli dataset (nilai `0–20`), sementara 20 fitur lain terisi otomatis dari median/modus data latih di dalam bagian *Pengaturan lanjutan*.
+Proyek SIPMA menyediakan dua implementasi antarmuka yang memuat *pipeline* tersimpan yang sama (`model.joblib`, `7,1 KB`) dan fungsi validasi terpusat yang identik (`utils.py`):
+1. **Prototipe Streamlit (`app.py`):** Desain minimalis terang (latar putih, font Inter, satu aksen biru `#0071E3`, responsif di layar `390px` dan `1440px`, tanpa login).
+2. **Aplikasi Web Produksi Live (`https://sipma.lippsrv.my.id`):** Backend **FastAPI (`server.py`)** + **SQLite (`sipma.db`)** dan frontend **React + Vite + Tailwind CSS (`frontend/`)**, dilengkapi mode Demo (`tamu-demo`) & akun tim ter-hash `pbkdf2_hmac`, *Scatter Plot* sebaran mahasiswa (sampel 240 data), **unggah massal Excel/CSV/PDF** dengan perapian kolom otomatis, serta **ekspor laporan Excel & PDF siap cetak**.
 
-Aturan ambang simulasi berdasarkan peluang `Dropout` (`< 25%` **Aman**, `25%–49,9%` **Waspada**, `>= 50%` **Berisiko**) telah dicek pada probabilitas *out-of-fold* CV data latih: tingkat dropout aktual di zona Aman hanya **8,36%**, zona Waspada **33,80%**, dan zona Berisiko **82,07%** (cakupan deteksi gabungan Waspada + Berisiko mencapai **84,43%** dari seluruh kasus Dropout).
+Formulir `Cek Risiko` menampilkan **10 fitur terpenting** dalam skala asli dataset (nilai `0–20`), sementara 20 fitur lain terisi otomatis dari median/modus data latih di bagian *Pengaturan lanjutan*. Aturan ambang simulasi berdasarkan peluang `Dropout` (`< 25%` **Aman**, `25%–49,9%` **Waspada**, `>= 50%` **Berisiko**) telah dicek pada probabilitas *out-of-fold* CV data latih: tingkat dropout aktual di zona Aman hanya **8,36%**, zona Waspada **33,80%**, dan zona Berisiko **82,07%** (cakupan deteksi gabungan Waspada + Berisiko mencapai **84,43%** dari seluruh kasus Dropout).
+
+### Pengendalian Risiko Deployment
+- **Input Salah:** Seluruh input manual maupun unggahan file divalidasi tipe dan rentang nilainya melalui `validate_and_prepare_input()` di `utils.py` (termasuk normalisasi koma desimal & penyesuaian batas aman).
+- **Data Drift:** Distribusi fitur baru di produksi perlu dipantau secara statistik apabila nanti diterapkan pada data kampus berbeda dari dataset Portugal.
+- **Performance Drift:** Evaluasi berkala menggunakan label aktual semester berikutnya diperlukan agar kualitas deteksi tetap terjaga seiring perubahan kohort mahasiswa.
+- **Bias & Keadilan:** Karena kesalahan model berbeda antar subkelompok (mis. nilai batas `0,1–11,9` dan usia `21–25`), audit performa per kelompok dan penegasan etis wajib dilakukan; prediksi tidak boleh dipakai untuk mengambil keputusan sepihak terhadap mahasiswa.
 
 ---
 
